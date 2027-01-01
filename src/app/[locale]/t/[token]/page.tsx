@@ -52,7 +52,7 @@ export default async function TracePage({ params }: { params: Promise<{ token: s
         {product.image && <div className="relative aspect-[4/3]"><Image src={mediaUrl(product.image)!} alt={product.name} fill priority sizes="672px" className="object-cover" /></div>}
         <CardBody className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2"><h1 className="text-2xl font-semibold">{product.name}</h1><Pill tone={statusTone[trace.status]}>{t(`batchStatus.${trace.status}`)}</Pill></div>
-          {product.description && <p className="text-ink-soft">{product.description}</p>}
+          {product.description && <p className="text-ink-soft"><bdi>{product.description}</bdi></p>}
           <Details items={[
             [t("batch.number"), <span key="n" className="font-mono" dir="ltr">{trace.batch_number}</span>],
             ...(product.origin ? [[t("product.origin"), product.origin] as [string, string]] : []),
@@ -61,7 +61,7 @@ export default async function TracePage({ params }: { params: Promise<{ token: s
           ]} />
         </CardBody>
       </Card>
-      {trace.story && <Card><CardHeader title={t("trace.story")} /><CardBody><p className="whitespace-pre-line">{trace.story}</p></CardBody></Card>}
+      {trace.story && <Card><CardHeader title={t("trace.story")} /><CardBody><p className="whitespace-pre-line"><bdi>{trace.story}</bdi></p></CardBody></Card>}
       {trace.stages && trace.stages.length > 0 && (
         <Card><CardHeader title={t("trace.stages")} /><CardBody>
           <ol className="space-y-3">{trace.stages.map((s, i) => (

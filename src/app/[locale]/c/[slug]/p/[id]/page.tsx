@@ -62,7 +62,7 @@ export default async function PublicProductPage({ params }: Props) {
               [t("product.category_id"), p.category], [t("product.origin"), p.origin],
               ...p.specifications.map((s) => [s.label, s.value] as [string, string]),
             ]} />
-            {p.description && <p className="whitespace-pre-line">{p.description}</p>}
+            {p.description && <p className="whitespace-pre-line"><bdi>{p.description}</bdi></p>}
             {catalog.inquiries_enabled && <LinkButton href={`/c/${slug}?product=${p.id}#inquiry`}>{t("catalog.requestQuote")}</LinkButton>}
           </CardBody></Card>
         </div>

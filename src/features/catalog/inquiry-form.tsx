@@ -68,7 +68,7 @@ export function InquiryForm({ slug, products, selected }: { slug: string; produc
         <Field label={t("buyer.country")} htmlFor="country"><Select id="country" {...form.register("country")}><option value="">—</option>{countries.map((c) => <option key={c} value={c}>{countryName(c, locale)}</option>)}</Select></Field>
         <Field label={t("catalog.message")} htmlFor="message" className="sm:col-span-2" error={err(errors.message?.message)}><Textarea id="message" {...form.register("message")} /></Field>
       </div>
-      <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] size-px opacity-0" {...form.register("website_url")} />
+      <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="sr-only" {...form.register("website_url")} />
       <p className="text-xs text-ink-soft">{t("catalog.privacy")}</p>
       {failure && <p role="alert" className="rounded-md bg-danger-soft px-3 py-2 text-sm">{t(`errors.${failure}`)}</p>}
       <Button type="submit" disabled={pending}>{pending ? t("common.saving") : t("catalog.send")}</Button>
