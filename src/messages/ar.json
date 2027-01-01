@@ -571,7 +571,7 @@
     "orders": "الطلبات",
     "deliveredCount": "{count} مسلَّمة",
     "onTime": "الدفعات في الأجل",
-    "batchLine": "{completed} دفعة · {produced} منجزة · {rejected} مرفوضة",
+    "batchLine": "{completed, plural, one {دفعة واحدة} two {دفعتان} few {# دفعات} other {# دفعة}} · {produced} منجزة · {rejected} مرفوضة",
     "monthly": "المبيعات الشهرية",
     "byProduct": "المبيعات حسب المنتج",
     "byBuyer": "المبيعات حسب المشتري",

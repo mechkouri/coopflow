@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils/cn";
 
-const control = "w-full rounded-md border border-line bg-surface px-3 text-sm text-ink placeholder:text-ink-soft/70 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:bg-muted aria-[invalid=true]:border-danger";
+const control = "w-full rounded-md border border-line bg-surface px-3 text-sm max-md:text-base text-ink placeholder:text-ink-soft/70 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:bg-muted aria-[invalid=true]:border-danger";
 
 export function Input({ className, ...props }: React.ComponentProps<"input">) {
   return <input className={cn(control, "h-10", className)} {...props} />;

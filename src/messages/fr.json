@@ -571,7 +571,7 @@
     "orders": "Commandes",
     "deliveredCount": "{count} livrées",
     "onTime": "Lots à l’heure",
-    "batchLine": "{completed} lots · {produced} produites · {rejected} rejetées",
+    "batchLine": "{completed, plural, one {# lot} other {# lots}} · {produced} produites · {rejected} rejetées",
     "monthly": "Ventes mensuelles",
     "byProduct": "Ventes par produit",
     "byBuyer": "Ventes par acheteur",

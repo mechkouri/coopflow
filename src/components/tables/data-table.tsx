@@ -86,18 +86,18 @@ export function DataTable({ columns, rows, total, page, pageSize, search, filter
                 const active = (params.get(filter.param) ?? "") === o.value;
                 return (
                   <button key={o.value} type="button" aria-pressed={active} onClick={() => go({ [filter.param]: o.value || null })}
-                    className={cn("h-7 rounded-full border px-3 text-xs font-medium", active ? "border-primary bg-primary text-white" : "border-line bg-surface hover:bg-muted")}>
+                    className={cn("h-7 rounded-full border px-3 text-xs font-medium max-md:h-9", active ? "border-primary bg-primary text-white" : "border-line bg-surface hover:bg-muted")}>
                     {o.label}
                   </button>
                 );
               })}
             </div>
           ))}
-          <div className="ms-auto flex flex-wrap items-center gap-2">
+          <div className="ms-auto flex flex-wrap items-center gap-2 max-sm:w-full">
             {search && (
-              <form role="search" onSubmit={(e) => { e.preventDefault(); go({ q: term.trim() || null }); }} className="relative">
+              <form role="search" onSubmit={(e) => { e.preventDefault(); go({ q: term.trim() || null }); }} className="relative max-sm:w-full">
                 <Search className="pointer-events-none absolute start-3 top-2.5 size-4 text-ink-soft" />
-                <Input value={term} onChange={(e) => setTerm(e.target.value)} placeholder={search} aria-label={search} className="h-9 w-64 ps-9" />
+                <Input value={term} onChange={(e) => setTerm(e.target.value)} placeholder={search} aria-label={search} className="h-9 w-64 ps-9 max-sm:w-full" />
               </form>
             )}
             {toolbar}
@@ -107,15 +107,15 @@ export function DataTable({ columns, rows, total, page, pageSize, search, filter
       <div className="overflow-hidden rounded-lg border border-line bg-surface">
         {rows.length === 0 ? <EmptyState {...empty} /> : (
           <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead className="bg-canvas">
+            <table className="w-full text-sm max-md:block">
+              <thead className="bg-canvas max-md:block">
                 {table.getHeaderGroups().map((group) => (
-                  <tr key={group.id}>
+                  <tr key={group.id} className="max-md:flex max-md:flex-wrap">
                     {group.headers.map((header) => {
                       const col = header.column.columnDef.meta as Column;
                       return (
                         <th key={header.id} scope="col" aria-sort={col.sort && sort === col.sort ? (dir === "asc" ? "ascending" : "descending") : undefined}
-                          className={cn("border-b border-line px-4 py-2.5 text-start text-xs font-medium text-ink-soft", col.align === "end" && "text-end")}>
+                          className={cn("border-b border-line px-4 py-2.5 text-start text-xs font-medium text-ink-soft max-md:border-0", col.align === "end" && "text-end")}>
                           {col.sort ? (
                             <button type="button" className="inline-flex items-center gap-1 hover:text-ink" onClick={() => go({ sort: col.sort!, dir: sort === col.sort && dir === "asc" ? "desc" : "asc" })}>
                               {flexRender(header.column.columnDef.header, header.getContext())}
@@ -128,12 +128,12 @@ export function DataTable({ columns, rows, total, page, pageSize, search, filter
                   </tr>
                 ))}
               </thead>
-              <tbody>
+              <tbody className="max-md:block">
                 {table.getRowModel().rows.map((row) => (
-                  <tr key={row.id} className="border-b border-line last:border-0 hover:bg-canvas">
+                  <tr key={row.id} className="border-b border-line last:border-0 hover:bg-canvas max-md:block max-md:py-2">
                     {row.getVisibleCells().map((c) => {
                       const col = c.column.columnDef.meta as Column;
-                      return <td key={c.id} className={cn("px-4 py-3 align-middle", col.align === "end" && "tabular text-end font-medium whitespace-nowrap")}>{flexRender(c.column.columnDef.cell, c.getContext())}</td>;
+                      return <td key={c.id} data-label={col.type === "title" ? undefined : col.header} className={cn("px-4 py-3 align-middle max-md:flex max-md:items-center max-md:justify-between max-md:gap-3 max-md:py-1 max-md:before:text-xs max-md:before:text-ink-soft max-md:before:content-[attr(data-label)]", col.align === "end" && "tabular text-end font-medium whitespace-nowrap")}>{flexRender(c.column.columnDef.cell, c.getContext())}</td>;
                     })}
                   </tr>
                 ))}

@@ -31,7 +31,7 @@ export default async function QuotationPage({ params }: { params: Promise<{ id: 
                 {q.status === "new" && <ActionButton variant="outline" action={setQuoteStatus.bind(null, q.id, "reviewing")}>{t("quote.review")}</ActionButton>}
                 <ActionButton variant="danger" confirm={{ title: t("quote.rejectTitle") }} action={setQuoteStatus.bind(null, q.id, "rejected")}>{t("quote.reject")}</ActionButton>
                 <ActionButton variant="outline" action={setQuoteStatus.bind(null, q.id, "spam")}>{t("quoteStatus.spam")}</ActionButton>
-                <ActionButton action={convertQuote.bind(null, q.id)} redirectTo="/orders">{t("quote.convert")}</ActionButton>
+                <ActionButton action={convertQuote.bind(null, q.id)} redirectTo="/orders/:id">{t("quote.convert")}</ActionButton>
               </>
             )}
           </>} />

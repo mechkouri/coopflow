@@ -61,10 +61,10 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
         <StatCard label={t("dashboard.lowStock")} value={formatNumber(report.low_stock.length, locale)} hint={report.low_stock.map((p) => p.name).join(", ") || t("dashboard.allStocked")} icon={TriangleAlert} accent={report.low_stock.length > 0} />
       </div>
 
-      <div className="mb-6 grid gap-6 xl:grid-cols-[2fr_1fr]">
+      <div className="mb-6 grid grid-cols-1 gap-6 xl:grid-cols-[2fr_1fr]">
         <Card>
           <CardHeader title={t("dashboard.salesChart")} description={t("dashboard.salesChartHint")} />
-          <CardBody className="space-y-6">
+          <CardBody className="min-w-0 space-y-6">
             {series.length ? series.map((s) => (
               <div key={s.currency}>{series.length > 1 && <p className="mb-1 text-xs font-semibold">{s.currency}</p>}<SalesChart data={s.data} currency={s.currency} label={`${t("dashboard.confirmedSales")} (${s.currency})`} /></div>
             )) : <EmptyState icon={Banknote} title={t("dashboard.noSales")} description={t("dashboard.noSalesHint")} />}
@@ -88,7 +88,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
         </Card>
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[2fr_1fr]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[2fr_1fr]">
         <Card>
           <CardHeader title={t("dashboard.recentOrders")} action={<Link href="/orders" className="text-xs font-medium text-primary">{t("dashboard.viewAll")}</Link>} />
           <CardBody>
@@ -104,7 +104,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
             ) : <EmptyState icon={ReceiptText} title={t("order.emptyTitle")} description={t("order.emptyBody")} action={can("orders.write") ? <LinkButton href="/orders/new"><Plus className="size-4" />{t("order.create")}</LinkButton> : undefined} />}
           </CardBody>
         </Card>
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-6">
           <Card><CardHeader title={t("dashboard.bestSellers")} /><CardBody>
             {report.by_product.length ? <ul className="space-y-2">{report.by_product.slice(0, 5).map((p) => (
               <li key={`${p.name}-${p.currency}`} className="flex justify-between gap-2"><span className="truncate">{p.name}</span><span className="tabular font-semibold whitespace-nowrap">{formatMoney(p.total, p.currency, locale)}</span></li>

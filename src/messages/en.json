@@ -571,7 +571,7 @@
     "orders": "Orders",
     "deliveredCount": "{count} delivered",
     "onTime": "Batches on time",
-    "batchLine": "{completed} batches · {produced} produced · {rejected} rejected",
+    "batchLine": "{completed, plural, one {# batch} other {# batches}} · {produced} produced · {rejected} rejected",
     "monthly": "Monthly sales",
     "byProduct": "Sales by product",
     "byBuyer": "Sales by buyer",

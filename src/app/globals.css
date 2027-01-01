@@ -29,6 +29,8 @@
   --shadow-pop: 0 8px 24px -4px rgb(23 37 31 / 0.08);
 }
 
+/* The header is sticky: keep focused and anchored content from hiding behind it (WCAG 2.4.11). */
+html { scroll-padding-top: 5rem; }
 body { background: var(--color-canvas); color: var(--color-ink); font-size: 14px; line-height: 20px; -webkit-font-smoothing: antialiased; }
 html[dir="rtl"] body { font-family: var(--font-arabic), var(--font-sans); line-height: 22px; }
 html[dir="rtl"] * { letter-spacing: 0 !important; }
