@@ -48,7 +48,8 @@
     "newWorkspace": "New cooperative",
     "unread": "Notifications, {count} unread",
     "userMenu": "User menu",
-    "viewCatalogue": "View public catalogue"
+    "viewCatalogue": "View public catalogue",
+    "more": "More"
   },
   "errorPages": {
     "notFoundTitle": "Page not found",
@@ -364,7 +365,9 @@
     "action_delivered": "Mark delivered",
     "action_cancelled": "Cancel order",
     "confirm_shipped": "The ordered quantities are removed from stock. This cannot be reversed.",
-    "confirm_cancelled": "A cancelled order cannot be reopened."
+    "confirm_cancelled": "A cancelled order cannot be reopened.",
+    "reorder": "Order again",
+    "whatsappText": "Hello, your order {number} for {total} is: {status}."
   },
   "orderStatus": {
     "draft": "Draft",
@@ -439,7 +442,8 @@
     "action_completed": "Complete batch",
     "action_cancelled": "Cancel batch",
     "confirm_completed": "The completed quantity is added to stock. This happens once and cannot be reversed.",
-    "confirm_cancelled": "A cancelled batch cannot be restarted."
+    "confirm_cancelled": "A cancelled batch cannot be restarted.",
+    "plan": "What to produce"
   },
   "batchStatus": {
     "planned": "Planned",
@@ -725,5 +729,38 @@
     "title_required": "Give the document a title.",
     "organization_immutable": "A record cannot be moved to another cooperative.",
     "unexpected": "Something went wrong. Please try again."
+  },
+  "command": {
+    "title": "Quick actions",
+    "actions": "Actions",
+    "pages": "Go to",
+    "hint": "↑ ↓ to move · Enter to open · Esc to close"
+  },
+  "plan": {
+    "title": "What to produce",
+    "subtitle": "Open orders and safety stock, minus what you hold and what is already planned.",
+    "openOrders": "On order",
+    "inStock": "In stock",
+    "incoming": "In production",
+    "toMake": "To produce",
+    "planBatch": "Plan batch",
+    "covered": "Everything is covered",
+    "coveredBody": "Stock and planned batches meet your open orders and safety levels."
+  },
+  "share": {
+    "whatsapp": "WhatsApp",
+    "copy": "Copy link",
+    "copied": "Link copied",
+    "catalogueText": "See our wholesale catalogue: {url}"
+  },
+  "start": {
+    "title": "Get your cooperative ready",
+    "progress": "{done} of {total} done",
+    "product": "Add a product",
+    "buyer": "Add a buyer",
+    "order": "Create an order",
+    "publish": "Publish your catalogue",
+    "team": "Invite your team",
+    "hide": "Hide this guide"
   }
 }

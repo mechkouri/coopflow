@@ -48,7 +48,8 @@
     "newWorkspace": "Nouvelle coopérative",
     "unread": "Notifications, {count} non lues",
     "userMenu": "Menu utilisateur",
-    "viewCatalogue": "Voir le catalogue public"
+    "viewCatalogue": "Voir le catalogue public",
+    "more": "Plus"
   },
   "errorPages": {
     "notFoundTitle": "Page introuvable",
@@ -364,7 +365,9 @@
     "action_delivered": "Marquer livrée",
     "action_cancelled": "Annuler la commande",
     "confirm_shipped": "Les quantités commandées sortent du stock. Action irréversible.",
-    "confirm_cancelled": "Une commande annulée ne peut pas être rouverte."
+    "confirm_cancelled": "Une commande annulée ne peut pas être rouverte.",
+    "reorder": "Recommander",
+    "whatsappText": "Bonjour, votre commande {number} d’un montant de {total} : {status}."
   },
   "orderStatus": {
     "draft": "Brouillon",
@@ -439,7 +442,8 @@
     "action_completed": "Terminer le lot",
     "action_cancelled": "Annuler le lot",
     "confirm_completed": "La quantité produite entre en stock, une seule fois, sans retour possible.",
-    "confirm_cancelled": "Un lot annulé ne peut pas être relancé."
+    "confirm_cancelled": "Un lot annulé ne peut pas être relancé.",
+    "plan": "À produire"
   },
   "batchStatus": {
     "planned": "Planifié",
@@ -725,5 +729,38 @@
     "title_required": "Donnez un titre au document.",
     "organization_immutable": "Un élément ne peut pas changer de coopérative.",
     "unexpected": "Une erreur est survenue. Réessayez."
+  },
+  "command": {
+    "title": "Actions rapides",
+    "actions": "Actions",
+    "pages": "Aller à",
+    "hint": "↑ ↓ pour naviguer · Entrée pour ouvrir · Échap pour fermer"
+  },
+  "plan": {
+    "title": "À produire",
+    "subtitle": "Commandes en cours et stock de sécurité, moins le stock détenu et la production déjà prévue.",
+    "openOrders": "Commandé",
+    "inStock": "En stock",
+    "incoming": "En production",
+    "toMake": "À produire",
+    "planBatch": "Planifier un lot",
+    "covered": "Tout est couvert",
+    "coveredBody": "Le stock et les lots prévus couvrent vos commandes et vos seuils de sécurité."
+  },
+  "share": {
+    "whatsapp": "WhatsApp",
+    "copy": "Copier le lien",
+    "copied": "Lien copié",
+    "catalogueText": "Découvrez notre catalogue de gros : {url}"
+  },
+  "start": {
+    "title": "Préparez votre coopérative",
+    "progress": "{done} sur {total} terminées",
+    "product": "Ajouter un produit",
+    "buyer": "Ajouter un acheteur",
+    "order": "Créer une commande",
+    "publish": "Publier votre catalogue",
+    "team": "Inviter votre équipe",
+    "hide": "Masquer ce guide"
   }
 }
