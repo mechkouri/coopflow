@@ -1,4 +1,5 @@
 import { Banknote, CheckCircle2, ClipboardList, Factory, Package, Plus, ReceiptText, TriangleAlert, UserPlus, Warehouse } from "lucide-react";
+import { cookies } from "next/headers";
 import { getLocale, getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/shared/page-header";
 import { EmptyState, LinkButton, Progress, StatCard } from "@/components/shared/blocks";
@@ -12,6 +13,7 @@ import { getReport } from "@/features/analytics/queries";
 import { resolveRange } from "@/features/analytics/range";
 import { RangeFilter } from "@/features/analytics/range-filter";
 import { monthlySeries } from "@/features/analytics/sales";
+import { GettingStarted, type Step } from "@/features/onboarding-checklist/checklist";
 
 export default async function DashboardPage({ searchParams }: { searchParams: Promise<{ range?: string; from?: string; to?: string; welcome?: string }> }) {
   const { supabase, org, can } = await requireOrg();
@@ -35,6 +37,23 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
   const stock = report.stock_by_unit.map((s) => `${formatNumber(s.quantity, locale)} ${unit(s.unit)}`);
   const series = monthlySeries(report, locale);
 
+  // First-run guide: shown to owners and admins until every step is done or they close it.
+  let steps: Step[] = [];
+  if (can("catalog.write") && !(await cookies()).get(`cf_start_${org.id}`)) {
+    const count = (table: "products" | "buyers" | "orders" | "memberships" | "invitations") => supabase.from(table).select("*", { count: "exact", head: true }).eq("organization_id", org.id);
+    const [products, buyers, orderCount, members, invites, catalog] = await Promise.all([
+      count("products"), count("buyers"), count("orders"), count("memberships"), count("invitations"),
+      supabase.from("catalog_settings").select("is_published").eq("organization_id", org.id).maybeSingle(),
+    ]);
+    steps = [
+      { key: "product", href: "/products/new", done: !!products.count },
+      { key: "buyer", href: "/buyers/new", done: !!buyers.count },
+      { key: "order", href: "/orders/new", done: !!orderCount.count },
+      { key: "publish", href: "/settings/catalog", done: !!catalog.data?.is_published },
+      { key: "team", href: "/settings/team", done: (members.count ?? 0) > 1 || !!invites.count },
+    ];
+  }
+
   const quick = [
     can("products.write") && ["/products/new", "product.create", Package],
     can("orders.write") && ["/orders/new", "order.create", ReceiptText],
@@ -53,6 +72,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           <div><p className="font-semibold">{t("dashboard.welcomeTitle")}</p><p className="text-[13px]">{t("dashboard.welcomeBody")}</p></div>
         </div>
       )}
+      {steps.some((s) => !s.done) && <GettingStarted organizationId={org.id} steps={steps} />}
       <RangeFilter {...range} />
       <div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label={t("dashboard.confirmedSales")} value={<span className={sales.length > 16 ? "text-lg" : undefined}>{sales}</span>} hint={t("dashboard.inPeriod")} icon={Banknote} />
@@ -77,7 +97,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
             {batches.data?.length ? batches.data.map((b) => {
               const pct = Math.round((b.completed_quantity / b.target_quantity) * 100);
               return (
-                <Link key={b.id} href={`/production/${b.id}`} className="block rounded-lg border border-line bg-canvas p-3">
+                <Link key={b.id} href={`/production/${b.id}`} className="lift block rounded-lg border border-line bg-canvas p-3">
                   <div className="mb-2 flex justify-between gap-2"><span className="font-semibold">{b.products?.name}</span><span className="tabular font-mono text-xs">{pct}%</span></div>
                   <Progress value={pct} tone={pct < 50 ? "accent" : undefined} />
                   <p className="mt-1 text-xs text-ink-soft"><bdi dir="ltr">{b.number}</bdi> · {formatDate(b.expected_date, locale)}</p>

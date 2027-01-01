@@ -6,6 +6,8 @@ import { Card, CardBody } from "@/components/ui/card";
 import { requireOrg } from "@/lib/auth/context";
 import { appUrl } from "@/lib/supabase/env";
 import { CatalogForm } from "@/features/settings/forms";
+import { ShareButtons } from "@/components/shared/share-buttons";
+import { whatsappLink } from "@/lib/utils/whatsapp";
 
 export default async function CatalogSettingsPage() {
   const { supabase, org, can } = await requireOrg();
@@ -15,10 +17,12 @@ export default async function CatalogSettingsPage() {
     supabase.from("products").select("id", { count: "exact", head: true }).eq("organization_id", org.id).eq("is_public", true).eq("status", "active"),
   ]);
   const s = settings.data;
+  const url = `${appUrl}/c/${org.slug}`;
+  const share = await getTranslations("share");
   return (
     <>
       <PageHeader title={t("title")} description={t("visibleProducts", { count: published.count ?? 0 })}
-        actions={s?.is_published && <LinkButton href={`/c/${org.slug}`} variant="outline"><ExternalLink className="size-4" />{t("open")}</LinkButton>} />
+        actions={s?.is_published && <><ShareButtons url={url} message={whatsappLink(share("catalogueText", { url }))} /><LinkButton href={`/c/${org.slug}`} variant="outline"><ExternalLink className="size-4" />{t("open")}</LinkButton></>} />
       <p className="mb-4 text-[13px] text-ink-soft">{t("address")} <span className="font-mono" dir="ltr">{appUrl}/c/{org.slug}</span></p>
       <Card><CardBody>
         <CatalogForm disabled={!can("catalog.write")} defaults={{
