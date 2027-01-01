@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { Factory, Pencil, Printer, X } from "lucide-react";
+import { Factory, MessageCircle, Pencil, Printer, RotateCcw, X } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/shared/page-header";
 import { Details, LinkButton } from "@/components/shared/blocks";
@@ -7,7 +7,9 @@ import { ActionButton } from "@/components/shared/action-button";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { Pill, statusTone } from "@/components/ui/status";
 import { requireOrg } from "@/lib/auth/context";
-import { formatDate, formatDateTime } from "@/lib/formatters";
+import { formatDate, formatDateTime, formatMoney } from "@/lib/formatters";
+import { buttonStyles } from "@/components/ui/button";
+import { whatsappLink } from "@/lib/utils/whatsapp";
 import { uuid } from "@/lib/validations/common";
 import { orderTransitions } from "@/lib/validations/options";
 import { Link } from "@/lib/i18n/routing";
@@ -21,7 +23,7 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
   const { supabase, org, can } = await requireOrg();
   const t = await getTranslations();
   const locale = await getLocale();
-  const { data: o } = await supabase.from("orders").select("*, buyers(id, company_name, contact_name, email, city), order_items(*)").eq("id", id).eq("organization_id", org.id).maybeSingle();
+  const { data: o } = await supabase.from("orders").select("*, buyers(id, company_name, contact_name, email, city, phone, country), order_items(*)").eq("id", id).eq("organization_id", org.id).maybeSingle();
   if (!o) notFound();
   const [history, links, batches, members] = await Promise.all([
     supabase.from("order_status_history").select("id, to_status, note, created_at, profiles(full_name)").eq("order_id", o.id).order("created_at"),
@@ -37,6 +39,11 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
     <>
       <PageHeader title={`${o.number}`} description={o.buyers?.company_name} breadcrumbs={[{ label: t("order.title"), href: "/orders" }, { label: o.number }]} actions={
         <>
+          {write && <LinkButton href={`/orders/new?from=${o.id}`} variant="outline"><RotateCcw className="size-4" />{t("order.reorder")}</LinkButton>}
+          <a target="_blank" rel="noreferrer" className={buttonStyles({ variant: "outline" })}
+            href={whatsappLink(t("order.whatsappText", { number: o.number, total: formatMoney(o.total, o.currency, locale), status: t(`orderStatus.${o.status}`) }), o.buyers?.phone, o.buyers?.country)}>
+            <MessageCircle className="size-4" />{t("share.whatsapp")}
+          </a>
           <LinkButton href={`/orders/${o.id}/print`} variant="outline"><Printer className="size-4" />{t("order.summary")}</LinkButton>
           {write && (o.status === "draft" || o.status === "requested") && <LinkButton href={`/orders/${o.id}/edit`} variant="outline"><Pencil className="size-4" />{t("common.edit")}</LinkButton>}
           {write && orderTransitions[o.status].map((next, i) => (
