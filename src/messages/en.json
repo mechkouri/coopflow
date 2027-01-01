@@ -49,7 +49,10 @@
     "unread": "Notifications, {count} unread",
     "userMenu": "User menu",
     "viewCatalogue": "View public catalogue",
-    "more": "More"
+    "more": "More",
+    "payments": "Money",
+    "members": "Members",
+    "permits": "Permits"
   },
   "errorPages": {
     "notFoundTitle": "Page not found",
@@ -291,7 +294,8 @@
     "note": "New note",
     "addNote": "Add note",
     "archiveTitle": "Archive this buyer?",
-    "archiveBody": "Orders are kept. You can restore the buyer later."
+    "archiveBody": "Orders are kept. You can restore the buyer later.",
+    "payment_terms_days": "Payment due (days after the order)"
   },
   "buyerTypes": {
     "wholesaler": "Wholesaler",
@@ -728,7 +732,9 @@
     "image_limit": "A product can have at most 8 photographs.",
     "title_required": "Give the document a title.",
     "organization_immutable": "A record cannot be moved to another cooperative.",
-    "unexpected": "Something went wrong. Please try again."
+    "unexpected": "Something went wrong. Please try again.",
+    "order_not_payable": "Payments can be recorded once the order is confirmed.",
+    "overpayment": "That is more than the buyer still owes."
   },
   "command": {
     "title": "Quick actions",
@@ -762,5 +768,100 @@
     "publish": "Publish your catalogue",
     "team": "Invite your team",
     "hide": "Hide this guide"
+  },
+  "members": {
+    "title": "Members",
+    "subtitle": "What each member delivered, what was paid and what you still owe.",
+    "full_name": "Full name",
+    "phone": "Phone",
+    "village": "Village",
+    "joined_on": "Member since",
+    "notes": "Notes",
+    "add": "Add a member",
+    "edit": "Edit member",
+    "empty": "No members yet",
+    "emptyBody": "Add the people who supply your cooperative.",
+    "count": "Members",
+    "owedTotal": "Owed to members",
+    "delivered": "Delivered",
+    "paid": "Paid",
+    "owed": "Still owed",
+    "addDelivery": "Record a delivery",
+    "addPayment": "Record a payment",
+    "paymentNote": "Write down money you already gave. CoopFlow does not send money.",
+    "material": "What was delivered",
+    "materialHint": "Argan fruit, saffron, clay…",
+    "date": "Date",
+    "quantity": "Quantity",
+    "unit": "Unit",
+    "unitPrice": "Price per unit ({currency})",
+    "amount": "Amount ({currency})",
+    "note": "Note",
+    "history": "History",
+    "noEntries": "Nothing recorded yet",
+    "payment": "Payment",
+    "voided": "Cancelled",
+    "voidTitle": "Cancel this entry",
+    "voidBody": "It stays in the history, struck through, and no longer counts. Record it again if it was a mistake.",
+    "sendStatement": "Send statement",
+    "statementText": "{org} — statement for {name}. Delivered: {delivered}. Paid: {paid}. Still owed: {balance}."
+  },
+  "money": {
+    "title": "Money owed by buyers",
+    "subtitle": "Confirmed orders that are not fully paid. Due dates follow each buyer's payment terms.",
+    "outstanding": "Still to receive",
+    "overdue": "Late",
+    "allPaid": "Every confirmed order is paid",
+    "dueOn": "Due {date}",
+    "dueWas": "Late since {date}",
+    "remind": "Remind",
+    "reminderText": "Hello, a reminder from {org}: {amount} is still due for order {number} (due date {date}). Thank you.",
+    "payments": "Payments",
+    "paidSoFar": "Paid {amount}",
+    "remaining": "{amount} to receive",
+    "settled": "Fully paid",
+    "record": "Record payment",
+    "amount": "Amount",
+    "date": "Date received",
+    "method": "Method",
+    "note": "Note",
+    "method_cash": "Cash",
+    "method_transfer": "Bank transfer",
+    "method_cheque": "Cheque",
+    "method_other": "Other",
+    "voidTitle": "Cancel this payment",
+    "voidBody": "It no longer counts toward the order."
+  },
+  "permits": {
+    "title": "Permits and certificates",
+    "subtitle": "Keep the expiry dates in view so nothing lapses before a sale.",
+    "name": "Name",
+    "nameHint": "Sanitary authorisation, certificate…",
+    "expires": "Expiry date",
+    "issuer": "Issued by",
+    "reference": "Reference",
+    "add": "Add",
+    "remove": "Remove",
+    "empty": "Nothing tracked yet",
+    "emptyBody": "Add the documents buyers or inspectors ask for.",
+    "expired": "Expired",
+    "daysLeft": "{count, plural, =0 {Expires today} one {# day left} other {# days left}}"
+  },
+  "cost": {
+    "title": "Cost and margin",
+    "subtitle": "What one unit costs you to make.",
+    "material": "Raw material ({currency})",
+    "packaging": "Packaging ({currency})",
+    "labour": "Labour ({currency})",
+    "other": "Other costs ({currency})",
+    "profit": "You keep {amount} per unit ({percent}%)",
+    "loss": "You lose {amount} per unit at this price",
+    "minimum": "Do not sell below {amount}."
+  },
+  "attention": {
+    "title": "Needs your attention",
+    "late": "Late from buyers: {amount}",
+    "owed": "Owed to members: {amount}",
+    "permits": "{count, plural, one {# permit expires within 60 days or has expired} other {# permits expire within 60 days or have expired}}"
   }
 }

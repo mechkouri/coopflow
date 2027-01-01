@@ -13,6 +13,7 @@ import { formatMoney, formatNumber } from "@/lib/formatters";
 import { mediaUrl } from "@/lib/utils/storage";
 import { uuid } from "@/lib/validations/common";
 import { addProductImage, deleteProduct, makePrimaryImage, removeProductImage, setProductStatus } from "@/features/products/actions";
+import { CostCard } from "@/features/costs/card";
 import type { Spec } from "@/features/products/schemas";
 
 export default async function ProductPage({ params }: { params: Promise<{ id: string }> }) {
@@ -88,6 +89,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
           </CardBody>
         </Card>
       </div>
+      <CostCard productId={p.id} price={p.wholesale_price} currency={p.currency} />
     </>
   );
 }

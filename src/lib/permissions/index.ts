@@ -14,6 +14,11 @@ const permissions = {
   "catalog.write": ["owner", "admin"],
   "organization.write": ["owner", "admin"],
   "team.manage": ["owner", "admin"],
+  "members.write": ["owner", "admin"],
+  "deliveries.write": ["owner", "admin", "inventory"],
+  "payments.write": ["owner", "admin", "sales"],
+  "permits.write": ["owner", "admin"],
+  "costs.write": ["owner", "admin", "sales"],
 } satisfies Record<string, Role[]>;
 
 export type Permission = keyof typeof permissions;

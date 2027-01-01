@@ -13,6 +13,7 @@ import { whatsappLink } from "@/lib/utils/whatsapp";
 import { uuid } from "@/lib/validations/common";
 import { orderTransitions } from "@/lib/validations/options";
 import { Link } from "@/lib/i18n/routing";
+import { PaymentsCard } from "@/features/money/payments-card";
 import { linkBatch, setOrderStatus } from "@/features/orders/actions";
 import { getMembers } from "@/features/orders/queries";
 import { OrderLines } from "@/features/orders/summary";
@@ -68,6 +69,7 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
           </CardBody></Card>
         </div>
         <div className="space-y-6">
+          {!["draft", "requested", "cancelled"].includes(o.status) && <PaymentsCard orderId={o.id} total={o.total} currency={o.currency} />}
           <Card><CardHeader title={t("order.timeline")} /><CardBody>
             <ol className="space-y-4">{history.data?.map((h) => (
               <li key={h.id} className="relative border-s-2 border-line ps-4">

@@ -49,7 +49,10 @@
     "unread": "Notifications, {count} non lues",
     "userMenu": "Menu utilisateur",
     "viewCatalogue": "Voir le catalogue public",
-    "more": "Plus"
+    "more": "Plus",
+    "payments": "Argent",
+    "members": "Membres",
+    "permits": "Autorisations"
   },
   "errorPages": {
     "notFoundTitle": "Page introuvable",
@@ -291,7 +294,8 @@
     "note": "Nouvelle note",
     "addNote": "Ajouter la note",
     "archiveTitle": "Archiver cet acheteur ?",
-    "archiveBody": "Les commandes sont conservées. Restauration possible."
+    "archiveBody": "Les commandes sont conservées. Restauration possible.",
+    "payment_terms_days": "Échéance de paiement (jours après la commande)"
   },
   "buyerTypes": {
     "wholesaler": "Grossiste",
@@ -728,7 +732,9 @@
     "image_limit": "8 photos maximum par produit.",
     "title_required": "Donnez un titre au document.",
     "organization_immutable": "Un élément ne peut pas changer de coopérative.",
-    "unexpected": "Une erreur est survenue. Réessayez."
+    "unexpected": "Une erreur est survenue. Réessayez.",
+    "order_not_payable": "Les paiements s’enregistrent une fois la commande confirmée.",
+    "overpayment": "C’est plus que ce que l’acheteur doit encore."
   },
   "command": {
     "title": "Actions rapides",
@@ -762,5 +768,100 @@
     "publish": "Publier votre catalogue",
     "team": "Inviter votre équipe",
     "hide": "Masquer ce guide"
+  },
+  "members": {
+    "title": "Membres",
+    "subtitle": "Ce que chaque membre a livré, ce qui a été payé et ce que vous devez encore.",
+    "full_name": "Nom complet",
+    "phone": "Téléphone",
+    "village": "Village",
+    "joined_on": "Membre depuis",
+    "notes": "Notes",
+    "add": "Ajouter un membre",
+    "edit": "Modifier le membre",
+    "empty": "Aucun membre",
+    "emptyBody": "Ajoutez les personnes qui approvisionnent votre coopérative.",
+    "count": "Membres",
+    "owedTotal": "Dû aux membres",
+    "delivered": "Livré",
+    "paid": "Payé",
+    "owed": "Reste dû",
+    "addDelivery": "Noter une livraison",
+    "addPayment": "Noter un paiement",
+    "paymentNote": "Notez l’argent déjà remis. CoopFlow n’envoie pas d’argent.",
+    "material": "Ce qui a été livré",
+    "materialHint": "Fruit d’argan, safran, argile…",
+    "date": "Date",
+    "quantity": "Quantité",
+    "unit": "Unité",
+    "unitPrice": "Prix par unité ({currency})",
+    "amount": "Montant ({currency})",
+    "note": "Remarque",
+    "history": "Historique",
+    "noEntries": "Rien d’enregistré",
+    "payment": "Paiement",
+    "voided": "Annulé",
+    "voidTitle": "Annuler cette ligne",
+    "voidBody": "Elle reste dans l’historique, barrée, et ne compte plus. Saisissez-la à nouveau en cas d’erreur.",
+    "sendStatement": "Envoyer le relevé",
+    "statementText": "{org} — relevé de {name}. Livré : {delivered}. Payé : {paid}. Reste dû : {balance}."
+  },
+  "money": {
+    "title": "Argent dû par les acheteurs",
+    "subtitle": "Commandes confirmées non soldées. L’échéance suit les conditions de chaque acheteur.",
+    "outstanding": "À encaisser",
+    "overdue": "En retard",
+    "allPaid": "Toutes les commandes confirmées sont payées",
+    "dueOn": "Échéance {date}",
+    "dueWas": "En retard depuis le {date}",
+    "remind": "Relancer",
+    "reminderText": "Bonjour, un rappel de {org} : {amount} reste dû pour la commande {number} (échéance {date}). Merci.",
+    "payments": "Paiements",
+    "paidSoFar": "Payé {amount}",
+    "remaining": "{amount} à encaisser",
+    "settled": "Soldée",
+    "record": "Enregistrer",
+    "amount": "Montant",
+    "date": "Date de réception",
+    "method": "Moyen",
+    "note": "Remarque",
+    "method_cash": "Espèces",
+    "method_transfer": "Virement",
+    "method_cheque": "Chèque",
+    "method_other": "Autre",
+    "voidTitle": "Annuler ce paiement",
+    "voidBody": "Il ne comptera plus pour la commande."
+  },
+  "permits": {
+    "title": "Autorisations et certificats",
+    "subtitle": "Gardez les dates d’expiration à l’œil pour que rien ne périme avant une vente.",
+    "name": "Nom",
+    "nameHint": "Autorisation sanitaire, certificat…",
+    "expires": "Date d’expiration",
+    "issuer": "Délivré par",
+    "reference": "Référence",
+    "add": "Ajouter",
+    "remove": "Retirer",
+    "empty": "Rien à suivre pour l’instant",
+    "emptyBody": "Ajoutez les documents demandés par les acheteurs ou les contrôleurs.",
+    "expired": "Expiré",
+    "daysLeft": "{count, plural, =0 {Expire aujourd’hui} one {# jour restant} other {# jours restants}}"
+  },
+  "cost": {
+    "title": "Coût et marge",
+    "subtitle": "Ce que vous coûte la fabrication d’une unité.",
+    "material": "Matière première ({currency})",
+    "packaging": "Emballage ({currency})",
+    "labour": "Main-d’œuvre ({currency})",
+    "other": "Autres coûts ({currency})",
+    "profit": "Il vous reste {amount} par unité ({percent} %)",
+    "loss": "Vous perdez {amount} par unité à ce prix",
+    "minimum": "Ne vendez pas sous {amount}."
+  },
+  "attention": {
+    "title": "À traiter",
+    "late": "Retards des acheteurs : {amount}",
+    "owed": "Dû aux membres : {amount}",
+    "permits": "{count, plural, one {# autorisation expirée ou à moins de 60 jours} other {# autorisations expirées ou à moins de 60 jours}}"
   }
 }

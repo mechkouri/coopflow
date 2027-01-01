@@ -12,6 +12,7 @@ import { Link } from "@/lib/i18n/routing";
 import { getReport } from "@/features/analytics/queries";
 import { resolveRange } from "@/features/analytics/range";
 import { RangeFilter } from "@/features/analytics/range-filter";
+import { Attention } from "@/features/dashboard/attention";
 import { monthlySeries } from "@/features/analytics/sales";
 import { GettingStarted, type Step } from "@/features/onboarding-checklist/checklist";
 
@@ -73,6 +74,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
         </div>
       )}
       {steps.some((s) => !s.done) && <GettingStarted organizationId={org.id} steps={steps} />}
+      <Attention />
       <RangeFilter {...range} />
       <div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label={t("dashboard.confirmedSales")} value={<span className={sales.length > 16 ? "text-lg" : undefined}>{sales}</span>} hint={t("dashboard.inPeriod")} icon={Banknote} />

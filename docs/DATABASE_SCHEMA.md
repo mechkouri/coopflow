@@ -11,6 +11,7 @@ Every tenant table carries `organization_id`. Child rows reference parents with 
 | Catalogue | `categories`, `products`, `product_images`, `catalog_settings` |
 | Sales | `buyers`, `buyer_notes`, `orders`, `order_items`, `order_status_history`, `quote_requests`, `quote_request_items` |
 | Operations | `production_batches`, `batch_events`, `order_batch_links`, `inventory_locations`, `inventory_movements`, `stock_levels` |
+| Money and compliance | `members`, `member_entries`, `order_payments`, `product_costs`, `permits`; views `member_balances`, `order_balances` |
 | Traceability | `batch_publications`, `batch_documents` |
 | System | `notifications`, `notification_preferences`, `audit_logs`, `private.org_counters`, `private.rate_limits` |
 

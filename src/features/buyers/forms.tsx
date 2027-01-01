@@ -15,7 +15,7 @@ export function BuyerForm({ id, defaults }: { id?: string; defaults: Record<stri
   return (
     <EntityForm schema={buyerSchema} action={saveBuyer.bind(null, id ?? null)} defaults={defaults} redirectTo={(r) => `/buyers/${r.id}`} fields={[
       field("company_name"), field("contact_name"), field("email", { type: "email" }), field("phone", { type: "tel" }),
-      field("buyer_type", { type: "select", options: buyerTypes.map((v) => ({ value: v, label: type(v) })) }), field("category"),
+      field("buyer_type", { type: "select", options: buyerTypes.map((v) => ({ value: v, label: type(v) })) }), field("category"), field("payment_terms_days", { type: "integer" }),
       field("country", { type: "select", options: [{ value: "", label: "—" }, ...codes.map((c) => ({ value: c, label: countryName(c, locale) }))] }), field("city"),
       field("address", { wide: true }), field("website", { type: "url", placeholder: "https://" }), field("tags", { hint: t("tagsHint") }),
       field("notes", { type: "textarea" }),

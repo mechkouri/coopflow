@@ -276,3 +276,60 @@ describe("anonymous surface", () => {
     expect(rows.rows.map((r) => r.proname)).toEqual(["get_invitation", "get_public_catalog", "get_public_trace", "list_public_catalogs", "submit_quote_request"]);
   });
 });
+
+describe("members, payments, permits and costs", () => {
+  const member = () => db.value(u.owner, "insert into public.members (organization_id, full_name) values ($1, 'Fatima') returning id", [orgA]);
+  const deliver = (who: string, memberId: string) => db.value(who,
+    "insert into public.member_entries (organization_id, member_id, kind, entry_date, material, quantity, unit, unit_price, amount) values ($1,$2,'delivery',current_date,'Argan',2.5,'kg',10.01,0) returning amount::text", [orgA, memberId]);
+
+  it("computes delivery amounts and balances, and hides money from other roles", async () => {
+    const id = await member();
+    expect(await deliver(u.inventory, id)).toBe("25.03");
+    await db.as(u.admin, "insert into public.member_entries (organization_id, member_id, kind, entry_date, amount) values ($1,$2,'payment',current_date,20)", [orgA, id]);
+    expect(await db.value(u.owner, "select balance::text from public.member_balances where member_id = $1", [id])).toBe("5.03");
+    expect(await db.as(u.inventory, "select 1 from public.member_entries where kind = 'payment'")).toHaveLength(0);
+    await expect(db.as(u.inventory, "insert into public.member_entries (organization_id, member_id, kind, entry_date, amount) values ($1,$2,'payment',current_date,1)", [orgA, id])).rejects.toThrow(/row-level security/);
+    for (const who of [u.viewer, u.sales, u.outsider]) {
+      expect(await db.as(who, "select 1 from public.member_entries")).toHaveLength(0);
+      expect(await db.as(who, "select 1 from public.members")).toHaveLength(0);
+    }
+  });
+
+  it("allows voiding but never editing or deleting an entry", async () => {
+    const id = await member();
+    await deliver(u.owner, id);
+    await expect(db.as(u.owner, "update public.member_entries set amount = 0 where member_id = $1", [id])).rejects.toThrow(/permission denied/);
+    await expect(db.as(u.owner, "delete from public.member_entries where member_id = $1", [id])).rejects.toThrow(/permission denied/);
+    expect(await db.as(u.owner, "update public.member_entries set voided_at = now() where member_id = $1 returning id", [id])).toHaveLength(1);
+    expect(await db.as(u.owner, "update public.member_entries set voided_at = null where member_id = $1 returning id", [id])).toHaveLength(0);
+    expect(await db.as(u.owner, "select 1 from public.member_balances where member_id = $1", [id])).toHaveLength(0);
+  });
+
+  it("does not let an entry point at another cooperative's member", async () => {
+    const id = await member();
+    await expect(db.as(u.outsider, "insert into public.member_entries (organization_id, member_id, kind, entry_date, amount) values ($1,$2,'payment',current_date,5)", [orgB, id])).rejects.toThrow(/foreign key/);
+  });
+
+  it("records buyer payments only on confirmed orders and never above the total", async () => {
+    const order = await db.value(u.sales, "select public.save_order($1, null, $2)", [orgA, {
+      buyer_id: buyerA, currency: "MAD", order_date: "2027-01-01", status: "draft", discount_amount: 0, tax_rate: 0, shipping_amount: 0,
+      items: [{ product_id: productA, quantity: 1, unit_price: 100 }],
+    }]);
+    const pay = (who: string, amount: number) => db.as(who, "insert into public.order_payments (organization_id, order_id, amount, paid_on) values ($1,$2,$3,current_date)", [orgA, order, amount]);
+    await expect(pay(u.owner, 10)).rejects.toThrow(/order_not_payable/);
+    await db.as(u.sales, "select public.set_order_status($1, 'confirmed')", [order]);
+    await expect(pay(u.viewer, 10)).rejects.toThrow(/row-level security/);
+    await pay(u.sales, 60);
+    await expect(pay(u.sales, 40.01)).rejects.toThrow(/overpayment/);
+    expect(await db.value(u.viewer, "select balance::text || ' ' || (due_date - date '2027-01-01') from public.order_balances where order_id = $1", [order])).toBe("40.00 60");
+    expect(await db.as(u.outsider, "select 1 from public.order_balances where order_id = $1", [order])).toHaveLength(0);
+  });
+
+  it("keeps permits and costs inside the cooperative and limited by role", async () => {
+    await db.as(u.admin, "insert into public.permits (organization_id, title, expires_on) values ($1,'Sanitary permit','2027-06-01')", [orgA]);
+    await expect(db.as(u.sales, "insert into public.permits (organization_id, title, expires_on) values ($1,'Other','2027-06-01')", [orgA])).rejects.toThrow(/row-level security/);
+    await db.as(u.sales, "insert into public.product_costs (product_id, organization_id, material) values ($1,$2,80)", [productA, orgA]);
+    await expect(db.as(u.outsider, "insert into public.product_costs (product_id, organization_id) values ($1,$2)", [productA, orgB])).rejects.toThrow();
+    expect(await db.as(u.outsider, "select 1 from public.permits union all select 1 from public.product_costs")).toHaveLength(0);
+  });
+});

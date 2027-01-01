@@ -12,7 +12,7 @@ export async function saveBuyer(id: string | null, input: unknown): Promise<Acti
   if (!can("buyers.write")) return fail("forbidden");
   const { data, error } = parse(buyerSchema, input);
   if (error) return error;
-  const row = { ...nullify(data), company_name: data.company_name, buyer_type: data.buyer_type, tags: parseTags(data.tags) };
+  const row = { ...nullify(data), company_name: data.company_name, buyer_type: data.buyer_type, tags: parseTags(data.tags), payment_terms_days: Number(data.payment_terms_days) };
   const result = id
     ? await supabase.from("buyers").update(row).eq("id", id).eq("organization_id", org.id).select("id").single()
     : await supabase.from("buyers").insert({ ...row, organization_id: org.id }).select("id").single();

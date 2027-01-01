@@ -205,6 +205,7 @@ export type Database = {
           archived_at: string | null;
           created_at: string;
           updated_at: string;
+          payment_terms_days: number;
         };
         Insert: {
           id?: string;
@@ -224,6 +225,7 @@ export type Database = {
           archived_at?: string | null;
           created_at?: string;
           updated_at?: string;
+          payment_terms_days?: number;
         };
         Update: {
           id?: string;
@@ -243,6 +245,7 @@ export type Database = {
           archived_at?: string | null;
           created_at?: string;
           updated_at?: string;
+          payment_terms_days?: number;
         };
         Relationships: [
           { foreignKeyName: "buyers_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: false; referencedRelation: "organizations"; referencedColumns: ["id"] },
@@ -445,6 +448,101 @@ export type Database = {
           { foreignKeyName: "invitations_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: false; referencedRelation: "organizations"; referencedColumns: ["id"] },
         ];
       };
+      member_entries: {
+        Row: {
+          id: string;
+          organization_id: string;
+          member_id: string;
+          kind: string;
+          entry_date: string;
+          material: string | null;
+          quantity: number | null;
+          unit: string | null;
+          unit_price: number | null;
+          amount: number;
+          currency: string;
+          note: string | null;
+          voided_at: string | null;
+          created_by: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          organization_id: string;
+          member_id: string;
+          kind: string;
+          entry_date: string;
+          material?: string | null;
+          quantity?: number | null;
+          unit?: string | null;
+          unit_price?: number | null;
+          amount: number;
+          currency: string;
+          note?: string | null;
+          voided_at?: string | null;
+          created_by?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          organization_id?: string;
+          member_id?: string;
+          kind?: string;
+          entry_date?: string;
+          material?: string | null;
+          quantity?: number | null;
+          unit?: string | null;
+          unit_price?: number | null;
+          amount?: number;
+          currency?: string;
+          note?: string | null;
+          voided_at?: string | null;
+          created_by?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "member_entries_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: false; referencedRelation: "organizations"; referencedColumns: ["id"] },
+          { foreignKeyName: "member_entries_organization_id_member_id_fkey"; columns: ["organization_id","member_id"]; isOneToOne: false; referencedRelation: "members"; referencedColumns: ["organization_id","id"] },
+        ];
+      };
+      members: {
+        Row: {
+          id: string;
+          organization_id: string;
+          full_name: string;
+          phone: string | null;
+          village: string | null;
+          joined_on: string | null;
+          notes: string | null;
+          archived_at: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          organization_id: string;
+          full_name: string;
+          phone?: string | null;
+          village?: string | null;
+          joined_on?: string | null;
+          notes?: string | null;
+          archived_at?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          organization_id?: string;
+          full_name?: string;
+          phone?: string | null;
+          village?: string | null;
+          joined_on?: string | null;
+          notes?: string | null;
+          archived_at?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "members_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: false; referencedRelation: "organizations"; referencedColumns: ["id"] },
+        ];
+      };
       memberships: {
         Row: {
           organization_id: string;
@@ -596,6 +694,48 @@ export type Database = {
           { foreignKeyName: "order_items_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: false; referencedRelation: "organizations"; referencedColumns: ["id"] },
           { foreignKeyName: "order_items_organization_id_order_id_fkey"; columns: ["organization_id","order_id"]; isOneToOne: false; referencedRelation: "orders"; referencedColumns: ["organization_id","id"] },
           { foreignKeyName: "order_items_organization_id_product_id_fkey"; columns: ["organization_id","product_id"]; isOneToOne: false; referencedRelation: "products"; referencedColumns: ["organization_id","id"] },
+        ];
+      };
+      order_payments: {
+        Row: {
+          id: string;
+          organization_id: string;
+          order_id: string;
+          amount: number;
+          paid_on: string;
+          method: string;
+          note: string | null;
+          voided_at: string | null;
+          created_by: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          organization_id: string;
+          order_id: string;
+          amount: number;
+          paid_on: string;
+          method?: string;
+          note?: string | null;
+          voided_at?: string | null;
+          created_by?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          organization_id?: string;
+          order_id?: string;
+          amount?: number;
+          paid_on?: string;
+          method?: string;
+          note?: string | null;
+          voided_at?: string | null;
+          created_by?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "order_payments_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: false; referencedRelation: "organizations"; referencedColumns: ["id"] },
+          { foreignKeyName: "order_payments_organization_id_order_id_fkey"; columns: ["organization_id","order_id"]; isOneToOne: false; referencedRelation: "orders"; referencedColumns: ["organization_id","id"] },
         ];
       };
       order_status_history: {
@@ -793,6 +933,71 @@ export type Database = {
         };
         Relationships: [
           { foreignKeyName: "organizations_created_by_fkey"; columns: ["created_by"]; isOneToOne: false; referencedRelation: "profiles"; referencedColumns: ["id"] },
+        ];
+      };
+      permits: {
+        Row: {
+          id: string;
+          organization_id: string;
+          title: string;
+          issuer: string | null;
+          reference: string | null;
+          expires_on: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          organization_id: string;
+          title: string;
+          issuer?: string | null;
+          reference?: string | null;
+          expires_on: string;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          organization_id?: string;
+          title?: string;
+          issuer?: string | null;
+          reference?: string | null;
+          expires_on?: string;
+          created_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "permits_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: false; referencedRelation: "organizations"; referencedColumns: ["id"] },
+        ];
+      };
+      product_costs: {
+        Row: {
+          product_id: string;
+          organization_id: string;
+          material: number;
+          packaging: number;
+          labour: number;
+          other: number;
+          updated_at: string;
+        };
+        Insert: {
+          product_id: string;
+          organization_id: string;
+          material?: number;
+          packaging?: number;
+          labour?: number;
+          other?: number;
+          updated_at?: string;
+        };
+        Update: {
+          product_id?: string;
+          organization_id?: string;
+          material?: number;
+          packaging?: number;
+          labour?: number;
+          other?: number;
+          updated_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "product_costs_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: false; referencedRelation: "organizations"; referencedColumns: ["id"] },
+          { foreignKeyName: "product_costs_organization_id_product_id_fkey"; columns: ["organization_id","product_id"]; isOneToOne: false; referencedRelation: "products"; referencedColumns: ["organization_id","id"] },
         ];
       };
       product_images: {
@@ -1104,6 +1309,38 @@ export type Database = {
           buyer_id: string;
           order_count: number;
           last_order_date: string;
+        };
+        Relationships: [
+
+        ];
+      };
+      member_balances: {
+        Row: {
+          organization_id: string;
+          member_id: string;
+          currency: string;
+          delivered: number;
+          paid: number;
+          balance: number;
+        };
+        Relationships: [
+
+        ];
+      };
+      order_balances: {
+        Row: {
+          organization_id: string;
+          order_id: string;
+          number: string;
+          buyer_id: string;
+          company_name: string;
+          phone: string;
+          country: string;
+          currency: string;
+          total: number;
+          paid: number;
+          balance: number;
+          due_date: string;
         };
         Relationships: [
 

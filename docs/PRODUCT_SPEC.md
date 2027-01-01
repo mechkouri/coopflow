@@ -28,5 +28,14 @@ Products → Buyers → Wholesale orders → Production → Inventory → Tracea
 - **WhatsApp sharing**: the catalogue link or an order's status opens in WhatsApp; the user presses send.
 - **Getting started** guide on the dashboard, and a bottom navigation bar on phones.
 
+## Problems cooperatives face, and what answers them
+- **Members are owed money and the notebook gets lost**: a members register with deliveries, payments, balance,
+  printable statement and WhatsApp summary. Entries can be cancelled, never edited.
+- **Buyers pay late**: payments recorded per order, due dates from each buyer's terms, late list and reminders.
+- **Selling below cost under pressure from middlemen**: cost per unit, margin and a "do not sell below" figure.
+- **A permit lapses unnoticed**: expiry dates with a 60-day warning on the dashboard.
+
+CoopFlow records money; it never sends or collects it.
+
 ## Out of scope for now
 Payments, legal invoicing, accounting, carrier integrations, currency conversion, AI features in the interface.

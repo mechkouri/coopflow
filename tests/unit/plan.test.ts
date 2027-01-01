@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { productionPlan } from "@/features/production/plan";
 import { whatsappLink } from "@/lib/utils/whatsapp";
+import { margin, sumByCurrency } from "@/lib/utils/sum";
 
 const product = (id: string, threshold = 0) => ({ id, name: id, sku: id, unit: "pcs", threshold });
 const q = (product_id: string, quantity: number) => ({ product_id, quantity });
@@ -32,5 +33,15 @@ describe("whatsappLink", () => {
   });
   it("encodes the message", () => {
     expect(whatsappLink("a & b")).toBe("https://wa.me/?text=a%20%26%20b");
+  });
+});
+
+describe("money helpers", () => {
+  it("adds per currency without float drift", () => {
+    expect(sumByCurrency([{ currency: "MAD", value: 0.1 }, { currency: "MAD", value: 0.2 }, { currency: "EUR", value: 5 }])).toEqual([{ currency: "MAD", total: 0.3 }, { currency: "EUR", total: 5 }]);
+  });
+  it("shows what a price leaves after costs, including a loss", () => {
+    expect(margin(100, [60, 10.5, 9.5, 0])).toEqual({ cost: 80, left: 20, percent: 20 });
+    expect(margin(50, [60])).toMatchObject({ left: -10, percent: -20 });
   });
 });

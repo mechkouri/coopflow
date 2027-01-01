@@ -5,6 +5,7 @@ const known = [
   "product_not_found", "discount_exceeds_subtotal", "location_not_found", "insufficient_stock", "invalid_transition",
   "batch_locked", "completed_quantity_required", "invalid_movement_type", "invalid_quantity", "note_required", "same_location",
   "already_converted", "unit_locked", "mixed_currencies",
+  "order_not_payable", "overpayment",
 ] as const;
 
 export function errorKey(error: { message?: string; code?: string } | null | undefined): string {

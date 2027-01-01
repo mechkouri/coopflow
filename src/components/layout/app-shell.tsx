@@ -1,7 +1,7 @@
 "use client";
 import { useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
-import { BarChart3, Bell, Boxes, ChevronsUpDown, Factory, LayoutDashboard, LogOut, Menu as MenuIcon, Package, PanelLeft, QrCode, ReceiptText, Search, ListChecks, Settings, Store, Users, Warehouse, Check, Plus, type LucideIcon } from "lucide-react";
+import { BarChart3, Bell, Boxes, ChevronsUpDown, Factory, LayoutDashboard, LogOut, Menu as MenuIcon, Package, PanelLeft, QrCode, ReceiptText, Search, ListChecks, Settings, Store, Users, Warehouse, Check, Plus, HandCoins, Wallet, ShieldCheck, type LucideIcon } from "lucide-react";
 import { Dialog } from "@/components/ui/dialog";
 import { Menu, MenuItem, MenuSeparator } from "@/components/ui/menu";
 import { Logo } from "@/components/shared/logo";
@@ -38,7 +38,9 @@ export function AppShell({ children, userName, role, org, organizations, counts,
   const nav: ([string, string, LucideIcon, number?] | null)[] = [
     ["/dashboard", "dashboard", LayoutDashboard], ["/products", "products", Package], ["/orders", "orders", ReceiptText, counts.orders],
     ["/production", "production", Factory], ["/inventory", "inventory", Warehouse, counts.low], ["/buyers", "buyers", Users],
-    ["/traceability", "traceability", QrCode], ["/analytics", "analytics", BarChart3], null,
+    ["/payments", "payments", Wallet],
+    ...(can(role as Role, "deliveries.write") ? [["/members", "members", HandCoins] as [string, string, LucideIcon]] : []),
+    ["/traceability", "traceability", QrCode], ["/permits", "permits", ShieldCheck], ["/analytics", "analytics", BarChart3], null,
     ["/settings/catalog", "catalogue", Store], ["/notifications", "notifications", Bell, counts.unread], ["/settings", "settings", Settings],
   ];
 
