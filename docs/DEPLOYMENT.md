@@ -2,8 +2,12 @@
 
 Live at https://coopflow.pages.dev (Cloudflare Workers through OpenNext, Supabase for data).
 The app runs in the `coopflow` Worker. The short address is a Pages project in `pages-alias/` that forwards every
-request to it; it only needs redeploying if that folder changes (`cd pages-alias && npx wrangler pages deploy`).
-It uses the older Pages product, which Cloudflare now steers away from.
+request to the Worker's public address; it only needs redeploying if that folder changes
+(`cd pages-alias && npx wrangler pages deploy`). It uses the older Pages product, which Cloudflare now steers away from.
+
+Do not forward with a service binding. On the free plan, bound calls get no slack on the 10 ms CPU limit, and many
+requests failed with error 1101. The app needs more than 10 ms for most pages, so even direct requests rely on
+Cloudflare's tolerance of short bursts. Move to Workers Paid before relying on it with real users.
 GitHub Pages cannot host it: the app renders on a server.
 
 ## Deploy
