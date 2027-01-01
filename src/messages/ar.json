@@ -48,7 +48,8 @@
     "newWorkspace": "تعاونية جديدة",
     "unread": "الإشعارات، {count} غير مقروءة",
     "userMenu": "قائمة المستخدم",
-    "viewCatalogue": "عرض الكتالوغ العمومي"
+    "viewCatalogue": "عرض الكتالوغ العمومي",
+    "more": "المزيد"
   },
   "errorPages": {
     "notFoundTitle": "الصفحة غير موجودة",
@@ -364,7 +365,9 @@
     "action_delivered": "تعليم كمسلَّم",
     "action_cancelled": "إلغاء الطلب",
     "confirm_shipped": "ستُخصم الكميات من المخزون ولا يمكن التراجع.",
-    "confirm_cancelled": "لا يمكن إعادة فتح طلب ملغى."
+    "confirm_cancelled": "لا يمكن إعادة فتح طلب ملغى.",
+    "reorder": "إعادة الطلب",
+    "whatsappText": "مرحباً، طلبيتكم {number} بمبلغ {total}: {status}."
   },
   "orderStatus": {
     "draft": "مسودة",
@@ -439,7 +442,8 @@
     "action_completed": "إتمام الدفعة",
     "action_cancelled": "إلغاء الدفعة",
     "confirm_completed": "تضاف الكمية المنجزة إلى المخزون مرة واحدة دون تراجع.",
-    "confirm_cancelled": "لا يمكن إعادة تشغيل دفعة ملغاة."
+    "confirm_cancelled": "لا يمكن إعادة تشغيل دفعة ملغاة.",
+    "plan": "ما يجب إنتاجه"
   },
   "batchStatus": {
     "planned": "مخططة",
@@ -725,5 +729,38 @@
     "title_required": "أعطِ الوثيقة عنواناً.",
     "organization_immutable": "لا يمكن نقل العنصر إلى تعاونية أخرى.",
     "unexpected": "حدث خطأ. أعد المحاولة."
+  },
+  "command": {
+    "title": "إجراءات سريعة",
+    "actions": "الإجراءات",
+    "pages": "الانتقال إلى",
+    "hint": "↑ ↓ للتنقل · Enter للفتح · Esc للإغلاق"
+  },
+  "plan": {
+    "title": "ما يجب إنتاجه",
+    "subtitle": "الطلبيات المفتوحة ومخزون الأمان، ناقص المخزون المتوفر والإنتاج المبرمج.",
+    "openOrders": "المطلوب",
+    "inStock": "في المخزون",
+    "incoming": "قيد الإنتاج",
+    "toMake": "للإنتاج",
+    "planBatch": "برمجة دفعة",
+    "covered": "كل شيء مغطى",
+    "coveredBody": "المخزون والدفعات المبرمجة تغطي طلبياتكم ومستويات الأمان."
+  },
+  "share": {
+    "whatsapp": "واتساب",
+    "copy": "نسخ الرابط",
+    "copied": "تم نسخ الرابط",
+    "catalogueText": "اطلعوا على كتالوغ البيع بالجملة: {url}"
+  },
+  "start": {
+    "title": "جهّزوا تعاونيتكم",
+    "progress": "{done} من {total} منجزة",
+    "product": "إضافة منتج",
+    "buyer": "إضافة مشترٍ",
+    "order": "إنشاء طلبية",
+    "publish": "نشر الكتالوغ",
+    "team": "دعوة الفريق",
+    "hide": "إخفاء هذا الدليل"
   }
 }

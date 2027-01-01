@@ -15,9 +15,12 @@ Status: **Done** (built and tested) · **Checked** (main flow walked through by 
 | Traceability | Done (public page) / Checked (admin) | High | QR, labels, documents | Seed and browser tests | Document upload not tested |
 | Public catalogue and inquiry | Done | High | | Browser tests, one live submission | CAPTCHA before launch |
 | Dashboard and analytics | Checked | Medium | One chart per currency | Date range and report function | |
+| Quick actions menu | Checked | Medium | Ctrl/Cmd+K; record search limited to the cooperative | | Screen readers not tested |
+| Production planner | Checked | High | Computed on request from orders, stock and batches | Unit tests | Rounds to 3 decimals; ignores lead times |
+| Order again, WhatsApp links, getting started | Checked | Medium | No messages are sent by the app | WhatsApp number unit tests | |
 | CSV exports | Built | Medium | 5,000 row limit | CSV unit tests, 401 check | |
 | Notifications | Checked | Medium | In-app only | Database tests | Email not connected |
 | English, French, Arabic | Done (public) / Checked (signed in, en and ar) | High | | Key parity, overflow checks | Translations need native review |
 | Deployment | Open | High | Vercel planned | | See DEPLOYMENT.md |
 | AI helpers | Open | Low | Provider interface only | | No screen uses it |
-| WhatsApp, email, accounting, payments | Open | Low | Not started | | Credentials required |
+| WhatsApp API, email, accounting, payments | Open | Low | Only share links for WhatsApp | | Credentials required |
