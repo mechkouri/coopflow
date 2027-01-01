@@ -1,13 +1,23 @@
 # Deployment
 
-Not deployed yet.
+Live at https://coopflow.saidmechkouri.workers.dev (Cloudflare Workers through OpenNext, Supabase for data).
+GitHub Pages cannot host it: the app renders on a server.
 
-1. Create a Supabase project and apply the migrations. Do **not** run `seed.sql` on production.
-2. Import the GitHub repository into Vercel (Next.js preset).
-3. Set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_APP_URL` (the public https
-   address) and a random `RATE_LIMIT_SALT`.
-4. In Supabase Auth: set the Site URL and redirect URLs, configure SMTP, require email confirmation.
-5. Optional custom domain, for example through Cloudflare DNS.
+## Deploy
 
-Before launch: work through the "Not tested" list in TESTING_PLAN.md and the limits in SECURITY.md, and turn on
-database backups.
+1. `npx wrangler login` once.
+2. Create `.env.production.local` (never commit it) with `NEXT_PUBLIC_APP_URL` (the public https address) and a
+   random `RATE_LIMIT_SALT`. The Supabase URL and publishable key come from `.env.local`.
+3. `npm run deploy:cloudflare`
+
+Values are read at build time, so rebuild after changing them. Deployment is manual; CI does not deploy.
+Request handling lives in `src/middleware.ts` because the adapter only supports Node `proxy.ts` experimentally.
+
+## Before real users
+
+- Supabase Auth: set the Site URL and redirect URLs to the live address, configure SMTP, require email
+  confirmation. Without SMTP, confirmation and reset emails do not reach the public.
+- Add a CAPTCHA and turn on database backups (see SECURITY.md).
+- The live site uses the same database as development, including the demo cooperative.
+- Do **not** run `seed.sql` on a separate production database.
+- Work through the "Not tested" list in TESTING_PLAN.md.

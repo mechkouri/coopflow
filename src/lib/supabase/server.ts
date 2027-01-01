@@ -15,7 +15,7 @@ export async function createClient() {
         try {
           list.forEach(({ name, value, options }) => store.set(name, value, options));
         } catch {
-          // Server Components cannot set cookies; the proxy refreshes sessions.
+          // Server Components cannot set cookies; the middleware refreshes sessions.
         }
       },
     },

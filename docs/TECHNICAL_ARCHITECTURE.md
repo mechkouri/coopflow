@@ -9,7 +9,7 @@ Browser ── Next.js (server components, server actions, route handlers) ─�
 - `src/app/[locale]/` routes: `(auth)`, `onboarding`, `(dashboard)`, public `c/[slug]` and `t/[token]`.
 - `src/features/<domain>/` schemas (Zod), server actions, forms and queries.
 - `src/components/` shared interface; `src/lib/` formatting, permissions, i18n, Supabase clients.
-- `src/proxy.ts` refreshes the session and applies locale routing.
+- `src/middleware.ts` refreshes the session and applies locale routing.
 
 ## Decisions
 | Decision | Reason |

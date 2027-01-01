@@ -24,6 +24,6 @@ Status: **Done** (built and tested) · **Checked** (main flow walked through by 
 | CSV exports | Built | Medium | 5,000 row limit | CSV unit tests, 401 check | |
 | Notifications | Checked | Medium | In-app only | Database tests | Email not connected |
 | English, French, Arabic | Done (public) / Checked (signed in, en and ar) | High | | Key parity, overflow checks | Translations need native review |
-| Deployment | Open | High | Vercel planned | | See DEPLOYMENT.md |
+| Deployment | Done (public pages) | High | Cloudflare Workers | Browser tests against the live site | Signed-in pages not yet checked live; SMTP and CAPTCHA |
 | AI helpers | Open | Low | Provider interface only | | No screen uses it |
 | WhatsApp API, email, accounting, payments | Open | Low | Only share links for WhatsApp | | Credentials required |
