@@ -3,7 +3,7 @@
 const APP_HOST = "coopflow.saidmechkouri.workers.dev";
 
 const alias = {
-  async fetch(request) {
+  async fetch(request, env) {
     const url = new URL(request.url);
     const publicHost = url.host;
     url.host = APP_HOST;
@@ -14,7 +14,10 @@ const alias = {
     if (request.headers.get("origin") === `https://${publicHost}`) {
       forwarded.headers.set("origin", `https://${APP_HOST}`);
     }
-    forwarded.headers.set("x-forwarded-for", request.headers.get("cf-connecting-ip") ?? "unknown");
+    // Who is visiting, for the quotation form's limit. The app believes it only with the shared key,
+    // and set() replaces anything the visitor sent under these names.
+    forwarded.headers.set("x-coopflow-client", request.headers.get("cf-connecting-ip") ?? "unknown");
+    forwarded.headers.set("x-coopflow-key", env.PROXY_KEY ?? "");
     const response = await fetch(forwarded, { redirect: "manual" });
 
     const location = response.headers.get("location");

@@ -5,6 +5,11 @@ The app runs in the `coopflow` Worker. The short address is a Pages project in `
 request to the Worker's public address; it only needs redeploying if that folder changes
 (`cd pages-alias && npx wrangler pages deploy`). It uses the older Pages product, which Cloudflare now steers away from.
 
+The forwarder and the app share a secret, `PROXY_KEY`, so the app can trust the visitor address it passes on (used
+to limit quotation requests). Set the same long random value in both places:
+`npx wrangler secret put PROXY_KEY` and `npx wrangler pages secret put PROXY_KEY --project-name coopflow`, then
+redeploy `pages-alias/`. Without it, everyone on the short address shares one limit.
+
 Do not forward with a service binding. On the free plan, bound calls get no slack on the 10 ms CPU limit, and many
 requests failed with error 1101. The app needs more than 10 ms for most pages, so even direct requests rely on
 Cloudflare's tolerance of short bursts. Move to Workers Paid before relying on it with real users.
