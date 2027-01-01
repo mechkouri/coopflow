@@ -1,0 +1,494 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CoopFlow — Products | Tazart Cooperative</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#236B50',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E6F0EC',
+        'on-primary-container': '#17251F',
+        'sage': '#A9BDA7',
+        'sage-soft': '#EEF3ED',
+        'terracotta': '#C87955',
+        'on-terracotta': '#262626',
+        'terracotta-soft': '#F9EFEA',
+        'on-terracotta-soft': '#78391B',
+        'background': '#F8F9F6',
+        'on-background': '#17251F',
+        'surface': '#FFFFFF',
+        'on-surface': '#17251F',
+        'surface-container-low': '#F8F9F6',
+        'surface-container': '#F1F4EE',
+        'surface-container-high': '#E7EAE4',
+        'on-surface-variant': '#53625A',
+        'outline': '#6F7973',
+        'outline-variant': '#E7EAE4',
+        'success': '#236B50',
+        'success-soft': '#E6F0EC',
+        'on-success-soft': '#174B37',
+        'warning': '#B45309',
+        'warning-soft': '#FEF3C7',
+        'on-warning-soft': '#78350F',
+        'error': '#BA1A1A',
+        'error-soft': '#FFDAD6',
+        'on-error-soft': '#93000A',
+        'info': '#1D5F7A',
+        'info-soft': '#E6F2F6',
+        'on-info-soft': '#113B4D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'arabic-body': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    html[dir="rtl"] body { font-family: "Noto Sans Arabic", "Inter", sans-serif; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div id="mobile-backdrop" class="fixed inset-0 bg-on-surface/30 z-30 hidden lg:hidden" onclick="toggleMobileSidebar()"></div>
+
+    <!-- Collapsible Left Sidebar -->
+    <aside id="app-sidebar" class="fixed lg:static inset-y-0 start-0 z-40 w-64 bg-surface border-e border-outline-variant flex flex-col justify-between min-h-[1024px] transition-transform duration-surface-enter -translate-x-full lg:translate-x-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-lg border-b border-outline-variant flex items-center justify-between gap-gutter-sm">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md">eco</span>
+            </div>
+            <span class="font-headline text-headline-sm text-on-surface">CoopFlow</span>
+          </a>
+        </div>
+
+        <nav aria-label="Main navigation" class="p-gutter-md flex flex-col gap-1">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="../products/Products.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary-container text-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-primary text-title-md">inventory_2</span>
+            <span>Products</span>
+          </a>
+          <a href="../orders/Orders.html" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-title-md">receipt_long</span>
+              <span>Orders</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">6</span>
+          </a>
+          <a href="../production/Production.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md">precision_manufacturing</span>
+            <span>Production</span>
+          </a>
+          <a href="../inventory/Inventory.html" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-title-md">warehouse</span>
+              <span>Inventory</span>
+            </span>
+            <span class="w-2 h-2 rounded-full bg-terracotta" aria-label="Low stock alert"></span>
+          </a>
+
+          <div class="my-2 border-t border-outline-variant"></div>
+
+          <a href="../public-catalogue/PublicWholesaleCatalogue.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md">storefront</span>
+            <span>Public catalogue</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-outline-variant">
+        <div class="p-3 rounded-md bg-surface-container-low border border-outline-variant flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-title text-title-sm">TC</div>
+          <div class="min-w-0 flex-1">
+            <p class="font-title text-title-sm text-on-surface truncate">Tazart Cooperative</p>
+            <p class="font-body text-body-sm text-on-surface-variant truncate">Marrakech, Morocco</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Bar -->
+      <header class="h-16 bg-surface border-b border-outline-variant px-gutter-lg flex items-center justify-between gap-gutter-md sticky top-0 z-20">
+        <div class="flex items-center gap-gutter-md flex-1 max-w-xl">
+          <button type="button" onclick="toggleMobileSidebar()" aria-label="Open menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded text-on-surface-variant hover:bg-surface-container">
+            <span class="material-symbols-outlined text-title-md">menu</span>
+          </button>
+          <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded bg-surface-container-low border border-outline-variant">
+            <span class="w-2 h-2 rounded-full bg-success"></span>
+            <span class="font-label text-label-md text-on-surface">Tazart Cooperative</span>
+          </div>
+          <div class="relative flex-1 max-w-md">
+            <span class="material-symbols-outlined text-outline text-title-md absolute start-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+            <input type="search" id="product-search" oninput="filterProducts()" placeholder="Search SKU or product name..." class="w-full rounded border border-outline-variant bg-surface-container-low ps-10 pe-3 py-1.5 font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:bg-surface focus:ring-1 focus:ring-primary">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <select aria-label="Select currency" onchange="updateCurrency(this.value)" class="rounded border border-outline-variant bg-surface px-2.5 py-1.5 font-label text-label-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            <option value="MAD" selected>MAD</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="USD">USD ($)</option>
+          </select>
+          <select aria-label="Select language" onchange="document.documentElement.dir = this.value === &#39;ar&#39; ? &#39;rtl&#39; : &#39;ltr&#39;;" class="rounded border border-outline-variant bg-surface px-2.5 py-1.5 font-label text-label-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            <option value="en" selected>EN</option>
+            <option value="fr">FR</option>
+            <option value="ar">AR</option>
+          </select>
+          <div class="flex items-center gap-2.5 ps-2 border-s border-outline-variant">
+            <div class="w-8 h-8 rounded-full bg-sage-soft text-on-surface flex items-center justify-center font-label text-label-md">KB</div>
+            <div class="hidden md:block">
+              <p class="font-label text-label-md text-on-surface leading-none">Khadija Benali</p>
+              <p class="font-label text-label-sm text-on-surface-variant mt-0.5">Owner</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-[1440px] w-full mx-auto flex flex-col gap-gutter-lg">
+        <!-- Header Row -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div>
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Products &amp; wholesale catalogue</h1>
+            <p class="font-body text-body-md text-on-surface-variant mt-1" data-design-text-token="body-md">Manage wholesale SKUs, MOQ rules, lead times, and public storefront visibility.</p>
+          </div>
+          <button type="button" onclick="openCreateModal()" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-md py-2.5 rounded font-label text-label-lg hover:opacity-90 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">Create product</span>
+          </button>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Product categories">
+            <button type="button" onclick="setCategory(&#39;all&#39;, this)" class="cat-btn px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md">All (5)</button>
+            <button type="button" onclick="setCategory(&#39;Oils &amp; Cosmetics&#39;, this)" class="cat-btn px-3.5 py-1.5 rounded-full bg-surface border border-outline-variant text-on-surface-variant hover:bg-surface-container font-label text-label-md">Oils &amp; Cosmetics</button>
+            <button type="button" onclick="setCategory(&#39;Artisan Ceramics&#39;, this)" class="cat-btn px-3.5 py-1.5 rounded-full bg-surface border border-outline-variant text-on-surface-variant hover:bg-surface-container font-label text-label-md">Artisan Ceramics</button>
+            <button type="button" onclick="setCategory(&#39;Woven Goods&#39;, this)" class="cat-btn px-3.5 py-1.5 rounded-full bg-surface border border-outline-variant text-on-surface-variant hover:bg-surface-container font-label text-label-md">Woven Goods</button>
+            <button type="button" onclick="setCategory(&#39;Spices&#39;, this)" class="cat-btn px-3.5 py-1.5 rounded-full bg-surface border border-outline-variant text-on-surface-variant hover:bg-surface-container font-label text-label-md">Spices</button>
+          </div>
+          <span class="font-body text-body-sm text-on-surface-variant">Click any product row to inspect details</span>
+        </div>
+
+        <!-- Split View: Product Table + Product Detail Panel -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+          <!-- Product Table (7 cols) -->
+          <div class="xl:col-span-7 bg-surface border border-outline-variant rounded-md overflow-hidden" data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive">
+            <div class="overflow-x-auto">
+              <table class="w-full text-start border-collapse">
+                <thead class="bg-surface-container-low border-b border-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant text-start">Product</th>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant text-start">SKU</th>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant text-start">Stock</th>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant text-end">Wholesale</th>
+                  </tr>
+                </thead>
+                <tbody id="products-tbody" class="divide-y divide-outline-variant">
+                  <tr onclick="selectProduct(0)" data-cat="Oils &amp; Cosmetics" class="product-row cursor-pointer bg-primary-container/40 hover:bg-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-md py-3">
+                      <div class="flex items-center gap-3">
+                        <img src="images/image_1.png" alt="Organic Cold-Pressed Argan Oil" class="w-11 h-11 rounded object-cover border border-outline-variant flex-shrink-0">
+                        <div>
+                          <p class="font-title text-title-sm text-on-surface">Organic Cold-Pressed Argan Oil</p>
+                          <p class="font-body text-body-sm text-on-surface-variant">Oils &amp; Cosmetics · MOQ 25L</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-3 font-mono text-mono-sm text-on-surface-variant">TAZ-ARG-001</td>
+                    <td class="px-gutter-md py-3">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm tabular-nums">340 L</span>
+                    </td>
+                    <td class="px-gutter-md py-3 font-title text-title-sm text-on-surface text-end tabular-nums price-val" data-mad="320">320 MAD</td>
+                  </tr>
+
+                  <tr onclick="selectProduct(1)" data-cat="Oils &amp; Cosmetics" class="product-row cursor-pointer hover:bg-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-md py-3">
+                      <div class="flex items-center gap-3">
+                        <img src="images/image_2.png" alt="Extra Virgin Atlas Olive Oil" class="w-11 h-11 rounded object-cover border border-outline-variant flex-shrink-0">
+                        <div>
+                          <p class="font-title text-title-sm text-on-surface">Extra Virgin Atlas Olive Oil</p>
+                          <p class="font-body text-body-sm text-on-surface-variant">Oils &amp; Cosmetics · MOQ 50L</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-3 font-mono text-mono-sm text-on-surface-variant">TAZ-OLV-004</td>
+                    <td class="px-gutter-md py-3">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warning-soft text-on-warning-soft font-label text-label-sm tabular-nums">42 L (Low)</span>
+                    </td>
+                    <td class="px-gutter-md py-3 font-title text-title-sm text-on-surface text-end tabular-nums price-val" data-mad="95">95 MAD</td>
+                  </tr>
+
+                  <tr onclick="selectProduct(2)" data-cat="Artisan Ceramics" class="product-row cursor-pointer hover:bg-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-md py-3">
+                      <div class="flex items-center gap-3">
+                        <img src="images/image_3.png" alt="Safi Glazed Ceramic Bowls" class="w-11 h-11 rounded object-cover border border-outline-variant flex-shrink-0">
+                        <div>
+                          <p class="font-title text-title-sm text-on-surface">Safi Glazed Ceramic Bowls (Set of 6)</p>
+                          <p class="font-body text-body-sm text-on-surface-variant">Artisan Ceramics · MOQ 20 sets</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-3 font-mono text-mono-sm text-on-surface-variant">TAZ-CER-012</td>
+                    <td class="px-gutter-md py-3">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm tabular-nums">185 sets</span>
+                    </td>
+                    <td class="px-gutter-md py-3 font-title text-title-sm text-on-surface text-end tabular-nums price-val" data-mad="410">410 MAD</td>
+                  </tr>
+
+                  <tr onclick="selectProduct(3)" data-cat="Woven Goods" class="product-row cursor-pointer hover:bg-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-md py-3">
+                      <div class="flex items-center gap-3">
+                        <img src="images/image_4.png" alt="Atlas Palm Woven Baskets" class="w-11 h-11 rounded object-cover border border-outline-variant flex-shrink-0">
+                        <div>
+                          <p class="font-title text-title-sm text-on-surface">Atlas Palm Woven Market Basket</p>
+                          <p class="font-body text-body-sm text-on-surface-variant">Woven Goods · MOQ 30 pcs</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-3 font-mono text-mono-sm text-on-surface-variant">TAZ-BSK-008</td>
+                    <td class="px-gutter-md py-3">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm tabular-nums">260 pcs</span>
+                    </td>
+                    <td class="px-gutter-md py-3 font-title text-title-sm text-on-surface text-end tabular-nums price-val" data-mad="145">145 MAD</td>
+                  </tr>
+
+                  <tr onclick="selectProduct(4)" data-cat="Spices" class="product-row cursor-pointer hover:bg-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-md py-3">
+                      <div class="flex items-center gap-3">
+                        <img src="images/image_5.png" alt="Taliouine Saffron Threads" class="w-11 h-11 rounded object-cover border border-outline-variant flex-shrink-0">
+                        <div>
+                          <p class="font-title text-title-sm text-on-surface">Taliouine Saffron Threads (50g Jar)</p>
+                          <p class="font-body text-body-sm text-on-surface-variant">Spices · MOQ 10 jars</p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-3 font-mono text-mono-sm text-on-surface-variant">TAZ-SAF-002</td>
+                    <td class="px-gutter-md py-3">
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-soft text-on-error-soft font-label text-label-sm tabular-nums">14 jars (Low)</span>
+                    </td>
+                    <td class="px-gutter-md py-3 font-title text-title-sm text-on-surface text-end tabular-nums price-val" data-mad="890">890 MAD</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Product Detail Inspector (5 cols) -->
+          <aside class="xl:col-span-5 bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <span id="detail-sku" class="font-mono text-mono-sm text-on-surface-variant">TAZ-ARG-001</span>
+                <h2 id="detail-name" class="font-headline text-headline-sm text-on-surface mt-0.5">Organic Cold-Pressed Argan Oil</h2>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm">Published</span>
+            </div>
+
+            <img id="detail-img" src="images/image_1.png" alt="Product preview" class="w-full h-56 object-cover rounded-md border border-outline-variant">
+
+            <p id="detail-desc" class="font-body text-body-md text-on-surface-variant">
+              First-press cosmetic and culinary grade argan oil harvested and cold-pressed by our women&#39;s cooperative in the Marrakech-Essaouira corridor. Bottled in UV-protective amber glass.
+            </p>
+
+            <div class="grid grid-cols-2 gap-gutter-md p-gutter-md rounded-md bg-surface-container-low border border-outline-variant">
+              <div>
+                <p class="font-label text-label-sm text-on-surface-variant">Wholesale price</p>
+                <p id="detail-price" class="font-title text-title-md text-on-surface tabular-nums mt-0.5 price-val" data-mad="320">320 MAD / L</p>
+              </div>
+              <div>
+                <p class="font-label text-label-sm text-on-surface-variant">Minimum order (MOQ)</p>
+                <p id="detail-moq" class="font-title text-title-md text-on-surface tabular-nums mt-0.5">25 Liters</p>
+              </div>
+              <div>
+                <p class="font-label text-label-sm text-on-surface-variant">Lead time</p>
+                <p id="detail-lead" class="font-title text-title-md text-on-surface tabular-nums mt-0.5">7 business days</p>
+              </div>
+              <div>
+                <p class="font-label text-label-sm text-on-surface-variant">Active batch</p>
+                <p id="detail-batch" class="font-mono text-mono-sm text-primary mt-1">#ARG-2027-04</p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+              <div>
+                <p class="font-title text-title-sm text-on-surface">Public wholesale catalogue</p>
+                <p class="font-body text-body-sm text-on-surface-variant">Visible to international B2B buyers</p>
+              </div>
+              <label class="inline-flex items-center cursor-pointer">
+                <input type="checkbox" checked class="rounded border-outline-variant text-primary focus:ring-primary w-5 h-5">
+              </label>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Create Product Modal -->
+  <div id="create-modal" hidden class="fixed inset-0 z-50 bg-on-surface/40 flex items-center justify-center p-gutter-md">
+    <div class="bg-surface border border-outline-variant rounded-lg max-w-lg w-full p-gutter-lg shadow-xl flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between border-b border-outline-variant pb-3">
+        <h2 class="font-headline text-headline-sm text-on-surface">Create new wholesale product</h2>
+        <button type="button" onclick="closeCreateModal()" class="text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div class="flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface">Product name</span>
+          <input type="text" placeholder="e.g., Atlas Rose Hydrosol 500ml" class="rounded border border-outline-variant px-3 py-2 font-body text-body-md">
+        </label>
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">SKU</span>
+            <input type="text" placeholder="TAZ-ROS-015" class="rounded border border-outline-variant px-3 py-2 font-mono text-mono-sm">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Wholesale price (MAD)</span>
+            <input type="number" placeholder="180" class="rounded border border-outline-variant px-3 py-2 font-body text-body-md tabular-nums">
+          </label>
+        </div>
+      </div>
+      <div class="flex justify-end gap-gutter-sm pt-2">
+        <button type="button" onclick="closeCreateModal()" class="px-4 py-2 rounded border border-outline-variant font-label text-label-lg text-on-surface hover:bg-surface-container">Cancel</button>
+        <button type="button" onclick="closeCreateModal()" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90">Save product</button>
+      </div>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="4571bbacd8f3ea2c===../../images/argan_oil.jpg|||d8ace091efadb29f===../../images/olive_oil.jpg|||5a19cc49f95e1464===../../images/handmade_ceramics.jpg|||c8cfac6ead2acdd5===../../images/woven_baskets.jpg|||ee7f9b82c6ea8569===../../images/saffron_jars.jpg">
+    const products = [
+      { sku: 'TAZ-ARG-001', name: 'Organic Cold-Pressed Argan Oil', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDuxEs5X4kAxcVsvBu0RSJt7EO8M2SBDEdeR4nzzx1Y7OARd-2hy-zL7mYpT3dtoj0fdQi09iALDWUettlb-KJrsSNne8uDlzKyM4Dhc-sH1wQDcnZ8p1kFY5P7Tlr4WWeiRQM6wwMW6PjR_CShyd0qXByuqghrUyVZCb6pJzU1dpxlXAL45NMZLeRKBNF4lvNtc7bwON4D61PykNuH8n4ZhNGfnX1nIYzzNTVnY_IyQp6s', desc: 'First-press cosmetic and culinary grade argan oil harvested and cold-pressed by our women\'s cooperative in the Marrakech-Essaouira corridor. Bottled in UV-protective amber glass.', mad: 320, unit: 'L', moq: '25 Liters', lead: '7 business days', batch: '#ARG-2027-04' },
+      { sku: 'TAZ-OLV-004', name: 'Extra Virgin Atlas Olive Oil', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDmZ9c5Fh4XI_Vnx7TEY_vuXQH3Im1VVv_AxDYtsIvJV5_DUac87i3hiMmAYNX4I5F32znvJleyT-ha3dTmse37BcI4EIkENO1WJlON420azI_LQpQ_WiyXCLSoDlDeWiOqdHwWGXQ7cD0jxNjJuuYvPh25WimB36xtdUsGM0D29qK1mXs0Dy2bZTTdEmpi-8HJxXLirXrN3iH71IA-KKL38H3iMxGghKw4a7ESQrmbcxA', desc: 'Single-estate Picholine olive oil pressed within 6 hours of harvest in the Ourika foothills. Rich polyphenol profile for gourmet export.', mad: 95, unit: 'L', moq: '50 Liters', lead: '5 business days', batch: '#OLV-2027-02' },
+      { sku: 'TAZ-CER-012', name: 'Safi Glazed Ceramic Bowls (Set of 6)', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBWVboCCqs5ka0qzh0kT6ZdP1EWB6i0fX692sziFDDZcsC6ZR1ph7E3O7n17dWubb_OQBK4FfraaeLF8mgd8G1DheFw2-8-8LuGOdKt-3wdx5fmohl5GZwgEdHnzPkoYjclXAJ3n4hVxl-S4wAtJd6K5qr7pTyd4tPoQ0Lye8SUE-fbd2x1UJE_C_WKAab--M_b13JvPpudzntr2lcFIuRBrlbdb_jBPgi7wU9ciwLYOCIcglY7HKRcBuv0', desc: 'Wheel-thrown stoneware bowls finished in lead-free sage and terracotta mineral glazes. Kiln-fired for hospitality and retail durability.', mad: 410, unit: 'set', moq: '20 sets', lead: '14 business days', batch: '#CER-2027-11' },
+      { sku: 'TAZ-BSK-008', name: 'Atlas Palm Woven Market Basket', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBkGW36MA-6C7F_6Rxmcp1K2AyZw9MmrXj5yu9_6ZwVndUaHu-F0G2sEnDLesK4zuqBZtINu0jMVKQEBxbTZV78gToqgEBigwqh_LSiijUZJA_iP049PIMVSSDFXcYjMn-Oham6c7bwvgYSH-kCr4KLss6c5ey45neSSH6A5GYitQsHj2McHbOVs8yhSZeJmknBHN8ED22P9qwTaAlUHUGol9qu57f3_YV04QY42V93AoRbOPdQ', desc: 'Hand-braided doum palm and reed baskets crafted by Marrakech artisans with reinforced double handles.', mad: 145, unit: 'pc', moq: '30 pcs', lead: '10 business days', batch: '#BSK-2027-08' },
+      { sku: 'TAZ-SAF-002', name: 'Taliouine Saffron Threads (50g Jar)', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAaT6PrR8hi5kTiSKc_pulU76ameAwXJ4iRhH88Vm-rolHoiHmWCgDko_qjSu5oFccQfg4y3PVt5ObRqOye2QsjzFbHrnY5RI7jkaQXAu-F6e5ybgy09gUc7QGy0fzbe2tNkhHi2JWem2NkPGkGtQCPUf1hzSQ_4ghnLrB6tzS9apX_eZ27a82yePTmec095AbTRCD7wQz2rvVisczOUueW2yaQBuI1_HiI2fbvfk5Jii-qGcuf', desc: 'Hand-harvested Category I saffron stigmas from Taliouine highlands, sealed in airtight apothecary glass jars.', mad: 890, unit: 'jar', moq: '10 jars', lead: '4 business days', batch: '#SAF-2027-01' }
+    ];
+    let currentCat = 'all';
+    function selectProduct(idx) {
+      const p = products[idx];
+      document.getElementById('detail-sku').textContent = p.sku;
+      document.getElementById('detail-name').textContent = p.name;
+      document.getElementById('detail-img').src = p.img;
+      document.getElementById('detail-desc').textContent = p.desc;
+      const priceEl = document.getElementById('detail-price');
+      priceEl.dataset.mad = p.mad;
+      priceEl.textContent = `${p.mad} MAD / ${p.unit}`;
+      document.getElementById('detail-moq').textContent = p.moq;
+      document.getElementById('detail-lead').textContent = p.lead;
+      document.getElementById('detail-batch').textContent = p.batch;
+      document.querySelectorAll('.product-row').forEach((r, i) => {
+        r.classList.toggle('bg-primary-container/40', i === idx);
+      });
+    }
+    function setCategory(cat, btn) {
+      currentCat = cat;
+      document.querySelectorAll('.cat-btn').forEach(b => {
+        b.classList.remove('bg-primary', 'text-on-primary');
+        b.classList.add('bg-surface', 'border', 'border-outline-variant', 'text-on-surface-variant');
+      });
+      btn.classList.add('bg-primary', 'text-on-primary');
+      btn.classList.remove('bg-surface', 'border', 'border-outline-variant', 'text-on-surface-variant');
+      filterProducts();
+    }
+    function filterProducts() {
+      const q = document.getElementById('product-search').value.toLowerCase();
+      document.querySelectorAll('.product-row').forEach(row => {
+        const matchCat = currentCat === 'all' || row.dataset.cat === currentCat;
+        const matchSearch = row.textContent.toLowerCase().includes(q);
+        row.hidden = !(matchCat && matchSearch);
+      });
+    }
+    function toggleMobileSidebar() {
+      document.getElementById('app-sidebar').classList.toggle('-translate-x-full');
+      document.getElementById('mobile-backdrop').classList.toggle('hidden');
+    }
+    function openCreateModal() { document.getElementById('create-modal').hidden = false; }
+    function closeCreateModal() { document.getElementById('create-modal').hidden = true; }
+    const rates = { MAD: 1, EUR: 0.092, USD: 0.10 };
+    const symbols = { MAD: 'MAD', EUR: '€', USD: '$' };
+    function updateCurrency(curr) {
+      document.querySelectorAll('.price-val').forEach(el => {
+        const mad = Number(el.dataset.mad);
+        const val = Math.round(mad * rates[curr]).toLocaleString();
+        el.textContent = curr === 'MAD' ? `${val} MAD` : `${symbols[curr]}${val}`;
+      });
+    }
+  </script>
+
+
+</body></html>
