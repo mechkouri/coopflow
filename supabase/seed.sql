@@ -10,9 +10,9 @@ declare
 begin
   if exists (select 1 from public.organizations where slug = 'tazart-cooperative') then return; end if;
 
-  insert into public.organizations (name, slug, industry, country, city, address, currency, locale, description, contact_email)
+  insert into public.organizations (name, slug, industry, country, city, address, currency, locale, description, contact_email, banner_path)
   values ('Tazart Cooperative', 'tazart-cooperative', 'argan_cosmetics', 'MA', 'Marrakech', 'Demo address, Marrakech', 'MAD', 'fr',
-    'A fictional demonstration cooperative producing oils, ceramics, basketry and saffron.', 'contact@tazart.example')
+    'A fictional demonstration cooperative producing oils, ceramics, basketry and saffron.', 'contact@tazart.example', '/images/hero/workshop.jpg')
   returning id into org;
   insert into public.catalog_settings (organization_id, is_published, headline, intro, show_prices)
   values (org, true, 'Rooted in craft, ready for wholesale', 'Demonstration catalogue. Products, prices and quantities on this page are examples.', true);
@@ -23,12 +23,12 @@ begin
     (org, 'Oils', 1), (org, 'Cosmetics', 2), (org, 'Ceramics', 3), (org, 'Basketry', 4), (org, 'Spices', 5);
 
   for p in select * from (values
-    ('ARG-250', 'Argan oil 250 ml', 'Oils', 'bottles', 85.00, 50, 14, 60, 320, 'argan-oil', 'Cold-pressed culinary argan oil in glass bottles.'),
-    ('OLV-500', 'Olive oil 500 ml', 'Oils', 'bottles', 62.00, 60, 10, 80, 45, 'olive-oil', 'Olive oil pressed from the autumn harvest.'),
+    ('ARG-250', 'Argan oil 250 ml', 'Oils', 'bottles', 85.00, 50, 14, 60, 320, 'argan-oil-bottle', 'Cold-pressed culinary argan oil in glass bottles.'),
+    ('OLV-500', 'Olive oil 500 ml', 'Oils', 'bottles', 62.00, 60, 10, 80, 45, 'olive-oil-bottle', 'Olive oil pressed from the autumn harvest.'),
     ('CER-BWL', 'Glazed ceramic bowl', 'Ceramics', 'pieces', 70.00, 24, 21, 20, 96, 'ceramics', 'Wheel-thrown bowl with a hand-applied glaze.'),
     ('BSK-PLM', 'Woven palm basket', 'Basketry', 'pieces', 120.00, 20, 28, 15, 38, 'woven-basket', 'Hand-woven basket made from palm leaf.'),
-    ('SAF-001', 'Saffron threads 1 g', 'Spices', 'boxes', 45.00, 100, 7, 120, 410, 'saffron', 'Saffron threads packed in small boxes.'),
-    ('COS-CRM', 'Argan face cream 50 ml', 'Cosmetics', 'pieces', 95.00, 30, 18, 25, 72, 'natural-cosmetics', 'Face cream made with argan oil.')
+    ('SAF-001', 'Saffron threads 1 g', 'Spices', 'boxes', 45.00, 100, 7, 120, 410, 'saffron-jars', 'Saffron threads packed in small boxes.'),
+    ('COS-CRM', 'Argan face cream 50 ml', 'Cosmetics', 'pieces', 95.00, 30, 18, 25, 72, 'face-cream', 'Face cream made with argan oil.')
   ) as t(sku, name, category, unit, price, moq, lead, threshold, stock, image, summary) loop
     with product as (
       insert into public.products (organization_id, category_id, name, sku, short_description, unit, wholesale_price, currency, moq, lead_time_days, low_stock_threshold, origin, is_public)

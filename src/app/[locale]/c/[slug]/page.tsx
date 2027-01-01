@@ -44,8 +44,8 @@ export default async function CatalogPage({ params, searchParams }: Props) {
       <section className="border-b border-line bg-surface">
         <div className={`mx-auto grid max-w-6xl items-center gap-8 px-4 py-8 ${banner ? "lg:grid-cols-2" : ""}`}>
           <div>
-            <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">{catalog.headline || t("catalog.defaultHeadline", { name: catalog.organization.name })}</h1>
-            <p className="mt-4 max-w-xl whitespace-pre-line text-ink-soft">{catalog.intro || catalog.organization.description}</p>
+            <h1 className="text-3xl font-semibold tracking-tight md:text-4xl"><bdi>{catalog.headline || t("catalog.defaultHeadline", { name: catalog.organization.name })}</bdi></h1>
+            <p className="mt-4 max-w-xl whitespace-pre-line text-ink-soft"><bdi>{catalog.intro || catalog.organization.description}</bdi></p>
             <div className="mt-6 flex flex-wrap gap-2">
               <a href="#products" className={buttonStyles()}>{t("catalog.browse")}<ArrowDown className="size-4" /></a>
               {catalog.inquiries_enabled && <a href="#inquiry" className={buttonStyles({ variant: "outline" })}>{t("catalog.requestQuote")}</a>}
@@ -80,7 +80,7 @@ export default async function CatalogPage({ params, searchParams }: Props) {
                   <div className="flex-1 p-5">
                     <div className="mb-2 flex justify-between gap-2 text-xs"><span className="font-medium text-primary">{p.category}</span><span className="font-mono text-ink-soft">{t("product.moqShort")} {formatNumber(p.moq, locale)} {unit(p.unit)}</span></div>
                     <h3 className="text-base font-semibold"><Link href={`/c/${slug}/p/${p.id}`}>{p.name}</Link></h3>
-                    <p className="mt-1 line-clamp-2 text-[13px] text-ink-soft">{p.short_description}</p>
+                    <p className="mt-1 line-clamp-2 text-[13px] text-ink-soft"><bdi>{p.short_description}</bdi></p>
                     <p className="mt-2 text-xs text-ink-soft">{t("catalog.leadTime", { count: p.lead_time_days })}</p>
                   </div>
                   <div className="flex items-center justify-between gap-2 border-t border-line bg-canvas px-5 py-3">
