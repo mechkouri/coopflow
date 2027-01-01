@@ -6,7 +6,7 @@ import { isConfigured, supabaseKey, supabaseUrl } from "@/lib/supabase/env";
 
 const intl = createIntlMiddleware(routing);
 
-export async function proxy(request: NextRequest) {
+export async function middleware(request: NextRequest) {
   const refreshed: { name: string; value: string; options: CookieOptions }[] = [];
   const headers: Record<string, string> = {};
 
@@ -34,4 +34,5 @@ export async function proxy(request: NextRequest) {
   return response;
 }
 
+// Named middleware, not proxy: the Cloudflare adapter only supports the edge runtime reliably.
 export const config = { matcher: ["/((?!api|auth/confirm|_next|_vercel|.*\\..*).*)"] };
