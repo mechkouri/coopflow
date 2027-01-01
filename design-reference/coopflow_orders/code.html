@@ -1,0 +1,420 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CoopFlow — Orders | Tazart Cooperative</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#236B50',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E6F0EC',
+        'on-primary-container': '#17251F',
+        'sage': '#A9BDA7',
+        'sage-soft': '#EEF3ED',
+        'terracotta': '#C87955',
+        'on-terracotta': '#262626',
+        'terracotta-soft': '#F9EFEA',
+        'on-terracotta-soft': '#78391B',
+        'background': '#F8F9F6',
+        'on-background': '#17251F',
+        'surface': '#FFFFFF',
+        'on-surface': '#17251F',
+        'surface-container-low': '#F8F9F6',
+        'surface-container': '#F1F4EE',
+        'surface-container-high': '#E7EAE4',
+        'on-surface-variant': '#53625A',
+        'outline': '#6F7973',
+        'outline-variant': '#E7EAE4',
+        'success': '#236B50',
+        'success-soft': '#E6F0EC',
+        'on-success-soft': '#174B37',
+        'warning': '#B45309',
+        'warning-soft': '#FEF3C7',
+        'on-warning-soft': '#78350F',
+        'error': '#BA1A1A',
+        'error-soft': '#FFDAD6',
+        'on-error-soft': '#93000A',
+        'info': '#1D5F7A',
+        'info-soft': '#E6F2F6',
+        'on-info-soft': '#113B4D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'arabic-body': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    html[dir="rtl"] body { font-family: "Noto Sans Arabic", "Inter", sans-serif; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div id="mobile-backdrop" class="fixed inset-0 bg-on-surface/30 z-30 hidden lg:hidden" onclick="toggleMobileSidebar()"></div>
+
+    <!-- Collapsible Left Sidebar -->
+    <aside id="app-sidebar" class="fixed lg:static inset-y-0 start-0 z-40 w-64 bg-surface border-e border-outline-variant flex flex-col justify-between min-h-[1024px] transition-transform duration-surface-enter -translate-x-full lg:translate-x-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-lg border-b border-outline-variant flex items-center justify-between gap-gutter-sm">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md">eco</span>
+            </div>
+            <span class="font-headline text-headline-sm text-on-surface">CoopFlow</span>
+          </a>
+        </div>
+
+        <nav aria-label="Main navigation" class="p-gutter-md flex flex-col gap-1">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="../products/Products.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md">inventory_2</span>
+            <span>Products</span>
+          </a>
+          <a href="../orders/Orders.html" aria-current="page" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded bg-primary-container text-on-primary-container font-label text-label-lg">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-primary text-title-md">receipt_long</span>
+              <span>Orders</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">6</span>
+          </a>
+          <a href="../production/Production.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md">precision_manufacturing</span>
+            <span>Production</span>
+          </a>
+          <a href="../inventory/Inventory.html" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-title-md">warehouse</span>
+              <span>Inventory</span>
+            </span>
+            <span class="w-2 h-2 rounded-full bg-terracotta" aria-label="Low stock alert"></span>
+          </a>
+
+          <div class="my-2 border-t border-outline-variant"></div>
+
+          <a href="../public-catalogue/PublicWholesaleCatalogue.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md">storefront</span>
+            <span>Public catalogue</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-outline-variant">
+        <div class="p-3 rounded-md bg-surface-container-low border border-outline-variant flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-title text-title-sm">TC</div>
+          <div class="min-w-0 flex-1">
+            <p class="font-title text-title-sm text-on-surface truncate">Tazart Cooperative</p>
+            <p class="font-body text-body-sm text-on-surface-variant truncate">Marrakech, Morocco</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Bar -->
+      <header class="h-16 bg-surface border-b border-outline-variant px-gutter-lg flex items-center justify-between gap-gutter-md sticky top-0 z-20">
+        <div class="flex items-center gap-gutter-md flex-1 max-w-xl">
+          <button type="button" onclick="toggleMobileSidebar()" aria-label="Open menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded text-on-surface-variant hover:bg-surface-container">
+            <span class="material-symbols-outlined text-title-md">menu</span>
+          </button>
+          <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded bg-surface-container-low border border-outline-variant">
+            <span class="w-2 h-2 rounded-full bg-success"></span>
+            <span class="font-label text-label-md text-on-surface">Tazart Cooperative</span>
+          </div>
+          <div class="relative flex-1 max-w-md">
+            <span class="material-symbols-outlined text-outline text-title-md absolute start-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+            <input type="search" id="order-search" oninput="filterOrders()" placeholder="Search order number or buyer..." class="w-full rounded border border-outline-variant bg-surface-container-low ps-10 pe-3 py-1.5 font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:bg-surface focus:ring-1 focus:ring-primary">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <select aria-label="Select currency" onchange="updateCurrency(this.value)" class="rounded border border-outline-variant bg-surface px-2.5 py-1.5 font-label text-label-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            <option value="MAD" selected>MAD</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="USD">USD ($)</option>
+          </select>
+          <select aria-label="Select language" onchange="document.documentElement.dir = this.value === &#39;ar&#39; ? &#39;rtl&#39; : &#39;ltr&#39;;" class="rounded border border-outline-variant bg-surface px-2.5 py-1.5 font-label text-label-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            <option value="en" selected>EN</option>
+            <option value="fr">FR</option>
+            <option value="ar">AR</option>
+          </select>
+          <div class="flex items-center gap-2.5 ps-2 border-s border-outline-variant">
+            <div class="w-8 h-8 rounded-full bg-sage-soft text-on-surface flex items-center justify-center font-label text-label-md">KB</div>
+            <div class="hidden md:block">
+              <p class="font-label text-label-md text-on-surface leading-none">Khadija Benali</p>
+              <p class="font-label text-label-sm text-on-surface-variant mt-0.5">Owner</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-[1440px] w-full mx-auto flex flex-col gap-gutter-lg">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div>
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Wholesale orders &amp; quotations</h1>
+            <p class="font-body text-body-md text-on-surface-variant mt-1" data-design-text-token="body-md">Track international B2B requests, production fulfillment, and pro-forma quotations.</p>
+          </div>
+          <button type="button" class="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-md py-2.5 rounded font-label text-label-lg hover:opacity-90 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span>New quotation</span>
+          </button>
+        </div>
+
+        <!-- Status Filter Pills -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="setStatus(&#39;all&#39;, this)" class="status-btn px-3 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md">All (8)</button>
+          <button type="button" onclick="setStatus(&#39;Requested&#39;, this)" class="status-btn px-3 py-1.5 rounded-full bg-surface border border-outline-variant text-on-surface-variant hover:bg-surface-container font-label text-label-md">Requested</button>
+          <button type="button" onclick="setStatus(&#39;Confirmed&#39;, this)" class="status-btn px-3 py-1.5 rounded-full bg-surface border border-outline-variant text-on-surface-variant hover:bg-surface-container font-label text-label-md">Confirmed</button>
+          <button type="button" onclick="setStatus(&#39;In production&#39;, this)" class="status-btn px-3 py-1.5 rounded-full bg-surface border border-outline-variant text-on-surface-variant hover:bg-surface-container font-label text-label-md">In production</button>
+          <button type="button" onclick="setStatus(&#39;Ready&#39;, this)" class="status-btn px-3 py-1.5 rounded-full bg-surface border border-outline-variant text-on-surface-variant hover:bg-surface-container font-label text-label-md">Ready</button>
+          <button type="button" onclick="setStatus(&#39;Shipped&#39;, this)" class="status-btn px-3 py-1.5 rounded-full bg-surface border border-outline-variant text-on-surface-variant hover:bg-surface-container font-label text-label-md">Shipped</button>
+          <button type="button" onclick="setStatus(&#39;Delivered&#39;, this)" class="status-btn px-3 py-1.5 rounded-full bg-surface border border-outline-variant text-on-surface-variant hover:bg-surface-container font-label text-label-md">Delivered</button>
+        </div>
+
+        <!-- Orders Table + Order Detail & Quotation Preview -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+          <!-- Orders Table (7 cols) -->
+          <div class="xl:col-span-7 bg-surface border border-outline-variant rounded-md overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-start border-collapse">
+                <thead class="bg-surface-container-low border-b border-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant text-start">Order</th>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant text-start">Buyer</th>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant text-start">Date</th>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant text-start">Status</th>
+                    <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant text-end">Total</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant">
+                  <tr data-status="Requested" class="order-row bg-primary-container/40 hover:bg-surface-container-low cursor-pointer">
+                    <td class="px-gutter-md py-3.5 font-mono text-mono-sm text-on-surface">ORD-2027-089</td>
+                    <td class="px-gutter-md py-3.5">
+                      <p class="font-title text-title-sm text-on-surface">Maison Botanique Lyon</p>
+                      <p class="font-body text-body-sm text-on-surface-variant">France · Argan Oil × 80</p>
+                    </td>
+                    <td class="px-gutter-md py-3.5 font-body text-body-sm text-on-surface-variant tabular-nums">01 Jan 2027</td>
+                    <td class="px-gutter-md py-3.5"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-terracotta-soft text-on-terracotta-soft font-label text-label-sm">Requested</span></td>
+                    <td class="px-gutter-md py-3.5 font-title text-title-sm text-on-surface text-end tabular-nums price-val" data-mad="25600">25,600 MAD</td>
+                  </tr>
+                  <tr data-status="In production" class="order-row hover:bg-surface-container-low cursor-pointer">
+                    <td class="px-gutter-md py-3.5 font-mono text-mono-sm text-on-surface">ORD-2027-088</td>
+                    <td class="px-gutter-md py-3.5">
+                      <p class="font-title text-title-sm text-on-surface">Atelier Medina</p>
+                      <p class="font-body text-body-sm text-on-surface-variant">Morocco · Ceramics &amp; Baskets</p>
+                    </td>
+                    <td class="px-gutter-md py-3.5 font-body text-body-sm text-on-surface-variant tabular-nums">30 Dec 2026</td>
+                    <td class="px-gutter-md py-3.5"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-info-soft text-on-info-soft font-label text-label-sm">In production</span></td>
+                    <td class="px-gutter-md py-3.5 font-title text-title-sm text-on-surface text-end tabular-nums price-val" data-mad="19200">19,200 MAD</td>
+                  </tr>
+                  <tr data-status="Confirmed" class="order-row hover:bg-surface-container-low cursor-pointer">
+                    <td class="px-gutter-md py-3.5 font-mono text-mono-sm text-on-surface">ORD-2027-087</td>
+                    <td class="px-gutter-md py-3.5">
+                      <p class="font-title text-title-sm text-on-surface">Natura Provence Paris</p>
+                      <p class="font-body text-body-sm text-on-surface-variant">France · Saffron &amp; Olive Oil</p>
+                    </td>
+                    <td class="px-gutter-md py-3.5 font-body text-body-sm text-on-surface-variant tabular-nums">28 Dec 2026</td>
+                    <td class="px-gutter-md py-3.5"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm">Confirmed</span></td>
+                    <td class="px-gutter-md py-3.5 font-title text-title-sm text-on-surface text-end tabular-nums price-val" data-mad="34500">34,500 MAD</td>
+                  </tr>
+                  <tr data-status="Ready" class="order-row hover:bg-surface-container-low cursor-pointer">
+                    <td class="px-gutter-md py-3.5 font-mono text-mono-sm text-on-surface">ORD-2027-086</td>
+                    <td class="px-gutter-md py-3.5">
+                      <p class="font-title text-title-sm text-on-surface">Al-Waha Organics Dubai</p>
+                      <p class="font-body text-body-sm text-on-surface-variant">UAE · Argan Oil × 100</p>
+                    </td>
+                    <td class="px-gutter-md py-3.5 font-body text-body-sm text-on-surface-variant tabular-nums">22 Dec 2026</td>
+                    <td class="px-gutter-md py-3.5"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Ready</span></td>
+                    <td class="px-gutter-md py-3.5 font-title text-title-sm text-on-surface text-end tabular-nums price-val" data-mad="32000">32,000 MAD</td>
+                  </tr>
+                  <tr data-status="Shipped" class="order-row hover:bg-surface-container-low cursor-pointer">
+                    <td class="px-gutter-md py-3.5 font-mono text-mono-sm text-on-surface">ORD-2027-085</td>
+                    <td class="px-gutter-md py-3.5">
+                      <p class="font-title text-title-sm text-on-surface">Iberia Artisans Madrid</p>
+                      <p class="font-body text-body-sm text-on-surface-variant">Spain · Woven Baskets × 150</p>
+                    </td>
+                    <td class="px-gutter-md py-3.5 font-body text-body-sm text-on-surface-variant tabular-nums">18 Dec 2026</td>
+                    <td class="px-gutter-md py-3.5"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sage-soft text-on-surface font-label text-label-sm">Shipped</span></td>
+                    <td class="px-gutter-md py-3.5 font-title text-title-sm text-on-surface text-end tabular-nums price-val" data-mad="21750">21,750 MAD</td>
+                  </tr>
+                  <tr data-status="Delivered" class="order-row hover:bg-surface-container-low cursor-pointer">
+                    <td class="px-gutter-md py-3.5 font-mono text-mono-sm text-on-surface">ORD-2027-084</td>
+                    <td class="px-gutter-md py-3.5">
+                      <p class="font-title text-title-sm text-on-surface">Riad Botanicals Marrakech</p>
+                      <p class="font-body text-body-sm text-on-surface-variant">Morocco · Olive Oil &amp; Ceramics</p>
+                    </td>
+                    <td class="px-gutter-md py-3.5 font-body text-body-sm text-on-surface-variant tabular-nums">14 Dec 2026</td>
+                    <td class="px-gutter-md py-3.5"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm">Delivered</span></td>
+                    <td class="px-gutter-md py-3.5 font-title text-title-sm text-on-surface text-end tabular-nums price-val" data-mad="15400">15,400 MAD</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Order Detail & Quotation Preview (5 cols) -->
+          <aside class="xl:col-span-5 bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-start justify-between gap-2 pb-gutter-sm border-b border-outline-variant">
+              <div>
+                <span class="font-mono text-mono-sm text-on-surface-variant">ORD-2027-089</span>
+                <h2 class="font-headline text-headline-sm text-on-surface mt-0.5">Maison Botanique Lyon</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Claire Moreau · claire@maisonbotanique.fr · Lyon, France</p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-terracotta-soft text-on-terracotta-soft font-label text-label-sm">Requested</span>
+            </div>
+
+            <!-- Order Timeline -->
+            <div>
+              <h3 class="font-label text-label-md text-on-surface-variant mb-2">Order timeline</h3>
+              <div class="flex flex-col gap-2.5 ps-3 border-s-2 border-outline-variant">
+                <div class="relative">
+                  <span class="w-2.5 h-2.5 rounded-full bg-primary absolute -start-[17px] top-1"></span>
+                  <p class="font-title text-title-sm text-on-surface">Quotation requested via Public Catalogue</p>
+                  <p class="font-body text-body-sm text-on-surface-variant tabular-nums">01 Jan 2027 · 09:42 GMT+1</p>
+                </div>
+                <div class="relative">
+                  <span class="w-2.5 h-2.5 rounded-full bg-outline-variant absolute -start-[17px] top-1"></span>
+                  <p class="font-body text-body-sm text-on-surface-variant">Awaiting cooperative confirmation</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quotation Preview Card -->
+            <div class="p-gutter-md rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface">Pro-forma quotation #QT-089</span>
+                <span class="font-label text-label-sm text-on-surface-variant">FOB Casablanca</span>
+              </div>
+              <div class="divide-y divide-outline-variant text-body-sm">
+                <div class="py-2 flex items-center justify-between">
+                  <div>
+                    <p class="font-title text-title-sm text-on-surface">Organic Cold-Pressed Argan Oil</p>
+                    <p class="text-on-surface-variant">80 Liters × 320 MAD</p>
+                  </div>
+                  <span class="font-title text-title-sm text-on-surface tabular-nums price-val" data-mad="25600">25,600 MAD</span>
+                </div>
+                <div class="py-2 flex items-center justify-between font-title text-title-md text-on-surface">
+                  <span>Total quotation</span>
+                  <span class="tabular-nums price-val" data-mad="25600">25,600 MAD</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm pt-2">
+              <button type="button" class="flex-1 bg-primary text-on-primary px-4 py-2.5 rounded font-label text-label-lg hover:opacity-90 transition-colors duration-state-change">Confirm order</button>
+              <button type="button" class="px-4 py-2.5 rounded border border-outline-variant bg-surface text-on-surface font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change">Send quote PDF</button>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    let currentStatus = 'all';
+    function setStatus(status, btn) {
+      currentStatus = status;
+      document.querySelectorAll('.status-btn').forEach(b => {
+        b.classList.remove('bg-primary', 'text-on-primary');
+        b.classList.add('bg-surface', 'border', 'border-outline-variant', 'text-on-surface-variant');
+      });
+      btn.classList.add('bg-primary', 'text-on-primary');
+      btn.classList.remove('bg-surface', 'border', 'border-outline-variant', 'text-on-surface-variant');
+      filterOrders();
+    }
+    function filterOrders() {
+      const q = document.getElementById('order-search').value.toLowerCase();
+      document.querySelectorAll('.order-row').forEach(r => {
+        const matchStatus = currentStatus === 'all' || r.dataset.status === currentStatus;
+        const matchSearch = r.textContent.toLowerCase().includes(q);
+        r.hidden = !(matchStatus && matchSearch);
+      });
+    }
+    function toggleMobileSidebar() {
+      document.getElementById('app-sidebar').classList.toggle('-translate-x-full');
+      document.getElementById('mobile-backdrop').classList.toggle('hidden');
+    }
+    const rates = { MAD: 1, EUR: 0.092, USD: 0.10 };
+    const symbols = { MAD: 'MAD', EUR: '€', USD: '$' };
+    function updateCurrency(curr) {
+      document.querySelectorAll('.price-val').forEach(el => {
+        const mad = Number(el.dataset.mad);
+        const val = Math.round(mad * rates[curr]).toLocaleString();
+        el.textContent = curr === 'MAD' ? `${val} MAD` : `${symbols[curr]}${val}`;
+      });
+    }
+  </script>
+
+
+</body></html>

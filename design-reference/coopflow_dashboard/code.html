@@ -1,0 +1,550 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CoopFlow — Dashboard | Tazart Cooperative</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#236B50',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E6F0EC',
+        'on-primary-container': '#17251F',
+        'sage': '#A9BDA7',
+        'sage-soft': '#EEF3ED',
+        'terracotta': '#C87955',
+        'on-terracotta': '#262626',
+        'terracotta-soft': '#F9EFEA',
+        'on-terracotta-soft': '#78391B',
+        'background': '#F8F9F6',
+        'on-background': '#17251F',
+        'surface': '#FFFFFF',
+        'on-surface': '#17251F',
+        'surface-container-low': '#F8F9F6',
+        'surface-container': '#F1F4EE',
+        'surface-container-high': '#E7EAE4',
+        'on-surface-variant': '#53625A',
+        'outline': '#6F7973',
+        'outline-variant': '#E7EAE4',
+        'success': '#236B50',
+        'success-soft': '#E6F0EC',
+        'on-success-soft': '#174B37',
+        'warning': '#B45309',
+        'warning-soft': '#FEF3C7',
+        'on-warning-soft': '#78350F',
+        'error': '#BA1A1A',
+        'error-soft': '#FFDAD6',
+        'on-error-soft': '#93000A',
+        'info': '#1D5F7A',
+        'info-soft': '#E6F2F6',
+        'on-info-soft': '#113B4D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'arabic-body': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    html[dir="rtl"] body { font-family: "Noto Sans Arabic", "Inter", sans-serif; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="mobile-backdrop" class="fixed inset-0 bg-on-surface/30 z-30 hidden lg:hidden" onclick="toggleMobileSidebar()"></div>
+
+    <!-- Collapsible Left Sidebar -->
+    <aside id="app-sidebar" class="fixed lg:static inset-y-0 start-0 z-40 w-64 bg-surface border-e border-outline-variant flex flex-col justify-between min-h-[1024px] transition-transform duration-surface-enter -translate-x-full lg:translate-x-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <!-- Brand Header -->
+        <div class="h-16 px-gutter-lg border-b border-outline-variant flex items-center justify-between gap-gutter-sm">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md">eco</span>
+            </div>
+            <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">CoopFlow</span>
+          </a>
+          <button type="button" onclick="toggleSidebarCollapse()" aria-label="Collapse sidebar" class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md">dock_to_right</span>
+          </button>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Main navigation" class="p-gutter-md flex flex-col gap-1">
+          <a href="../dashboard/Dashboard.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary-container text-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-primary text-title-md">dashboard</span>
+            <span data-i18n="nav_dashboard" data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../products/Products.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md">inventory_2</span>
+            <span data-i18n="nav_products" data-design-text-token="label-lg">Products</span>
+          </a>
+          <a href="../orders/Orders.html" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-title-md">receipt_long</span>
+              <span data-i18n="nav_orders" data-design-text-token="label-lg">Orders</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">6</span>
+          </a>
+          <a href="../production/Production.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md">precision_manufacturing</span>
+            <span data-i18n="nav_production" data-design-text-token="label-lg">Production</span>
+          </a>
+          <a href="../inventory/Inventory.html" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-title-md">warehouse</span>
+              <span data-i18n="nav_inventory" data-design-text-token="label-lg">Inventory</span>
+            </span>
+            <span class="w-2 h-2 rounded-full bg-terracotta" aria-label="Low stock alert"></span>
+          </a>
+
+          <div class="my-2 border-t border-outline-variant"></div>
+
+          <a href="../public-catalogue/PublicWholesaleCatalogue.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md">storefront</span>
+            <span data-i18n="nav_catalogue" data-design-text-token="label-lg">Public catalogue</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Cooperative Workspace Footer -->
+      <div class="p-gutter-md border-t border-outline-variant">
+        <div class="p-3 rounded-md bg-surface-container-low border border-outline-variant flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-title text-title-sm">TC</div>
+          <div class="min-w-0 flex-1">
+            <p class="font-title text-title-sm text-on-surface truncate" data-design-text-token="title-sm">Tazart Cooperative</p>
+            <p class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">Marrakech, Morocco</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Navigation Bar -->
+      <header class="h-16 bg-surface border-b border-outline-variant px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-sm sticky top-0 z-20">
+        <div class="flex items-center gap-gutter-sm flex-1 min-w-0 max-w-xl">
+          <button type="button" onclick="toggleMobileSidebar()" aria-label="Open menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded text-on-surface-variant hover:bg-surface-container flex-shrink-0">
+            <span class="material-symbols-outlined text-title-md">menu</span>
+          </button>
+          <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded bg-surface-container-low border border-outline-variant flex-shrink-0">
+            <span class="w-2 h-2 rounded-full bg-success"></span>
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Tazart Cooperative</span>
+          </div>
+          <div class="relative flex-1 min-w-0 max-w-md hidden sm:block">
+            <span class="material-symbols-outlined text-outline text-title-md absolute start-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+            <input type="search" placeholder="Search products, orders, batches..." class="w-full rounded border border-outline-variant bg-surface-container-low ps-10 pe-3 py-1.5 font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:bg-surface focus:ring-1 focus:ring-primary">
+          </div>
+        </div>
+
+        <!-- Global Controls: Currency, Language, Notifications, Profile -->
+        <div class="flex items-center gap-1.5 sm:gap-gutter-sm flex-shrink-0">
+          <select id="currency-select" aria-label="Select currency" onchange="updateCurrency(this.value)" class="rounded border border-outline-variant bg-surface px-2.5 py-1.5 font-label text-label-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            <option value="MAD" selected>MAD</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="USD">USD ($)</option>
+          </select>
+
+          <select id="lang-select" aria-label="Select language" onchange="updateLanguage(this.value)" class="rounded border border-outline-variant bg-surface px-2.5 py-1.5 font-label text-label-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            <option value="en" selected>EN</option>
+            <option value="fr">FR</option>
+            <option value="ar">AR (العربية)</option>
+          </select>
+
+          <div class="relative">
+            <button type="button" onclick="toggleNotifications()" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded text-on-surface-variant hover:bg-surface-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md">notifications</span>
+              <span class="w-2 h-2 rounded-full bg-terracotta absolute top-2.5 end-2.5"></span>
+            </button>
+            <div id="notif-popover" hidden class="absolute end-0 mt-2 w-80 bg-surface border border-outline-variant rounded-md p-gutter-md shadow-lg z-30">
+              <div class="flex items-center justify-between pb-2 border-b border-outline-variant mb-2">
+                <span class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Notifications</span>
+                <span class="font-label text-label-sm text-primary">2 unread</span>
+              </div>
+              <div class="flex flex-col gap-2.5">
+                <div class="p-2 rounded bg-terracotta-soft">
+                  <p class="font-title text-title-sm text-on-terracotta-soft">Low stock: Taliouine Saffron</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">14 jars remaining (threshold 25)</p>
+                </div>
+                <div class="p-2 rounded bg-surface-container-low">
+                  <p class="font-title text-title-sm text-on-surface">New quote request #ORD-2027-089</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">Maison Botanique Lyon · 40L Argan Oil</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5 ps-2 border-s border-outline-variant">
+            <div class="w-8 h-8 rounded-full bg-sage-soft text-on-surface flex items-center justify-center font-label text-label-md">KB</div>
+            <div class="hidden md:block">
+              <p class="font-label text-label-md text-on-surface leading-none" data-design-text-token="label-md">Khadija Benali</p>
+              <p class="font-label text-label-sm text-on-surface-variant mt-0.5" data-design-text-token="label-sm">Owner</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Workspace Main Canvas -->
+      <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-[1440px] w-full mx-auto flex flex-col gap-gutter-lg">
+        <!-- Welcome & Quick Actions Row -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div>
+            <h1 class="font-headline text-headline-lg text-on-surface" data-i18n="welcome_title" data-design-text-token="headline-lg">Good morning, Tazart Cooperative</h1>
+            <p class="font-body text-body-md text-on-surface-variant mt-1" data-i18n="welcome_sub" data-design-text-token="body-md">Marrakech regional operations · Friday, 1 Jan 2027</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <a href="../orders/Orders.html" class="inline-flex items-center gap-gutter-sm bg-surface text-on-surface border border-outline-variant px-gutter-md py-2.5 rounded font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md">description</span>
+              <span data-i18n="btn_new_quote" data-design-text-token="label-lg">Create quotation</span>
+            </a>
+            <a href="../products/Products.html" class="inline-flex items-center gap-gutter-sm bg-primary text-on-primary px-gutter-md py-2.5 rounded font-label text-label-lg hover:opacity-90 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md">add</span>
+              <span data-i18n="btn_new_product" data-design-text-token="label-lg">Create product</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 4 KPI Summary Cards -->
+        <section aria-label="Key metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-label text-label-md text-on-surface-variant" data-i18n="kpi_sales" data-design-text-token="label-md">Total wholesale sales</h2>
+              <span class="material-symbols-outlined text-primary text-title-md">payments</span>
+            </header>
+            <div>
+              <p class="font-headline text-headline-lg text-on-surface tabular-nums price-val" data-mad="184250" data-design-text-token="headline-lg">184,250 MAD</p>
+              <p class="font-body text-body-sm text-primary mt-1" data-design-text-token="body-sm">+14.2% vs last month</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-label text-label-md text-on-surface-variant" data-i18n="kpi_orders" data-design-text-token="label-md">Pending wholesale orders</h2>
+              <span class="material-symbols-outlined text-primary text-title-md">pending_actions</span>
+            </header>
+            <div>
+              <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">6</p>
+              <p class="font-body text-body-sm text-on-surface-variant mt-1 price-val-inline" data-mad="64800" data-design-text-token="body-sm">Value: 64,800 MAD</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-label text-label-md text-on-surface-variant" data-i18n="kpi_stock" data-design-text-token="label-md">Products in stock</h2>
+              <span class="material-symbols-outlined text-primary text-title-md">inventory_2</span>
+            </header>
+            <div>
+              <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">1,428 units</p>
+              <p class="font-body text-body-sm text-on-surface-variant mt-1" data-design-text-token="body-sm">Across 24 active SKUs</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm h-full">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-label text-label-md text-on-surface-variant" data-i18n="kpi_alerts" data-design-text-token="label-md">Low stock alerts</h2>
+              <span class="material-symbols-outlined text-terracotta text-title-md">warning</span>
+            </header>
+            <div>
+              <p class="font-headline text-headline-lg text-on-terracotta-soft tabular-nums" data-design-text-token="headline-lg">3 SKUs</p>
+              <p class="font-body text-body-sm text-on-surface-variant mt-1" data-design-text-token="body-sm">Saffron, Olive Oil 5L, Rose Water</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- Sales Chart & Production Overview -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+          <!-- Sales Chart (8 cols) -->
+          <div class="lg:col-span-8 bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 class="font-headline text-headline-sm text-on-surface" data-i18n="chart_title" data-design-text-token="headline-sm">Wholesale revenue trend</h2>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Last 6 months across France, Morocco, and UAE buyers</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-on-surface-variant">
+                  <span class="w-2.5 h-2.5 rounded-full bg-primary"></span> Export B2B
+                </span>
+                <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-on-surface-variant">
+                  <span class="w-2.5 h-2.5 rounded-full bg-sage"></span> Domestic
+                </span>
+              </div>
+            </div>
+
+            <!-- Crisp SVG Bar Chart -->
+            <div class="w-full pt-2">
+              <div class="grid grid-cols-6 gap-gutter-md items-end h-52 border-b border-outline-variant pb-3">
+                <div class="flex flex-col items-center gap-2 h-full justify-end">
+                  <div class="w-full max-w-[44px] flex flex-col gap-0.5 items-center justify-end h-full">
+                    <div class="w-full bg-sage rounded-t-sm" style="height: 24%;"></div>
+                    <div class="w-full bg-primary rounded-b-sm" style="height: 36%;"></div>
+                  </div>
+                </div>
+                <div class="flex flex-col items-center gap-2 h-full justify-end">
+                  <div class="w-full max-w-[44px] flex flex-col gap-0.5 items-center justify-end h-full">
+                    <div class="w-full bg-sage rounded-t-sm" style="height: 22%;"></div>
+                    <div class="w-full bg-primary rounded-b-sm" style="height: 44%;"></div>
+                  </div>
+                </div>
+                <div class="flex flex-col items-center gap-2 h-full justify-end">
+                  <div class="w-full max-w-[44px] flex flex-col gap-0.5 items-center justify-end h-full">
+                    <div class="w-full bg-sage rounded-t-sm" style="height: 26%;"></div>
+                    <div class="w-full bg-primary rounded-b-sm" style="height: 48%;"></div>
+                  </div>
+                </div>
+                <div class="flex flex-col items-center gap-2 h-full justify-end">
+                  <div class="w-full max-w-[44px] flex flex-col gap-0.5 items-center justify-end h-full">
+                    <div class="w-full bg-sage rounded-t-sm" style="height: 20%;"></div>
+                    <div class="w-full bg-primary rounded-b-sm" style="height: 56%;"></div>
+                  </div>
+                </div>
+                <div class="flex flex-col items-center gap-2 h-full justify-end">
+                  <div class="w-full max-w-[44px] flex flex-col gap-0.5 items-center justify-end h-full">
+                    <div class="w-full bg-sage rounded-t-sm" style="height: 25%;"></div>
+                    <div class="w-full bg-primary rounded-b-sm" style="height: 60%;"></div>
+                  </div>
+                </div>
+                <div class="flex flex-col items-center gap-2 h-full justify-end">
+                  <div class="w-full max-w-[44px] flex flex-col gap-0.5 items-center justify-end h-full">
+                    <div class="w-full bg-sage rounded-t-sm" style="height: 28%;"></div>
+                    <div class="w-full bg-primary rounded-b-sm" style="height: 68%;"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="grid grid-cols-6 gap-gutter-md pt-2 text-center">
+                <span class="font-label text-label-sm text-on-surface-variant">Aug</span>
+                <span class="font-label text-label-sm text-on-surface-variant">Sep</span>
+                <span class="font-label text-label-sm text-on-surface-variant">Oct</span>
+                <span class="font-label text-label-sm text-on-surface-variant">Nov</span>
+                <span class="font-label text-label-sm text-on-surface-variant">Dec</span>
+                <span class="font-label text-label-sm text-on-surface font-semibold">Jan</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Production Overview & Upcoming Deadlines (4 cols) -->
+          <div class="lg:col-span-4 bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-gutter-md">
+                <h2 class="font-headline text-headline-sm text-on-surface" data-i18n="prod_overview" data-design-text-token="headline-sm">Production overview</h2>
+                <a href="../production/Production.html" class="font-label text-label-md text-primary hover:underline">View board</a>
+              </div>
+
+              <div class="flex flex-col gap-gutter-md">
+                <div class="p-3 rounded bg-surface-container-low border border-outline-variant">
+                  <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <span class="font-title text-title-sm text-on-surface">Argan Oil Cold-Press</span>
+                    <span class="font-mono text-mono-sm text-on-surface-variant">72%</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+                    <div class="h-full bg-primary rounded-full" style="width: 72%;"></div>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-variant mt-1.5 tabular-nums">Batch #ARG-04 · Due 18 Jan 2027</p>
+                </div>
+
+                <div class="p-3 rounded bg-surface-container-low border border-outline-variant">
+                  <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <span class="font-title text-title-sm text-on-surface">Safi Glazed Ceramic Bowls</span>
+                    <span class="font-mono text-mono-sm text-on-surface-variant">45%</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+                    <div class="h-full bg-terracotta rounded-full" style="width: 45%;"></div>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-variant mt-1.5 tabular-nums">Batch #CER-11 · Due 22 Jan 2027</p>
+                </div>
+
+                <div class="p-3 rounded bg-surface-container-low border border-outline-variant">
+                  <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <span class="font-title text-title-sm text-on-surface">Atlas Palm Woven Baskets</span>
+                    <span class="font-mono text-mono-sm text-primary">100%</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+                    <div class="h-full bg-success rounded-full" style="width: 100%;"></div>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-variant mt-1.5 tabular-nums">Batch #BSK-08 · Ready for QC</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Recent Wholesale Orders Table -->
+        <section class="bg-surface border border-outline-variant rounded-md overflow-hidden">
+          <div class="p-gutter-lg border-b border-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-sm text-on-surface" data-i18n="recent_orders" data-design-text-token="headline-sm">Recent wholesale orders</h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Latest confirmed and requested B2B orders</p>
+            </div>
+            <a href="../orders/Orders.html" class="font-label text-label-md text-primary hover:underline">View all orders</a>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-start border-collapse">
+              <thead class="bg-surface-container-low border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant text-start">Order</th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant text-start">Buyer</th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant text-start">Products</th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant text-start">Date</th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant text-start">Status</th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant text-end">Total</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                  <td class="px-gutter-md py-3.5 font-mono text-mono-sm text-on-surface">ORD-2027-089</td>
+                  <td class="px-gutter-md py-3.5 font-title text-title-sm text-on-surface">Maison Botanique Lyon <span class="text-on-surface-variant font-body">(FR)</span></td>
+                  <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-variant">Argan Oil 250ml × 80</td>
+                  <td class="px-gutter-md py-3.5 font-body text-body-sm text-on-surface-variant tabular-nums">01 Jan 2027</td>
+                  <td class="px-gutter-md py-3.5">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-terracotta-soft text-on-terracotta-soft font-label text-label-sm">
+                      <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span> Requested
+                    </span>
+                  </td>
+                  <td class="px-gutter-md py-3.5 font-title text-title-sm text-on-surface text-end tabular-nums price-val" data-mad="25600">25,600 MAD</td>
+                </tr>
+                <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                  <td class="px-gutter-md py-3.5 font-mono text-mono-sm text-on-surface">ORD-2027-088</td>
+                  <td class="px-gutter-md py-3.5 font-title text-title-sm text-on-surface">Atelier Medina Casablanca <span class="text-on-surface-variant font-body">(MA)</span></td>
+                  <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-variant">Ceramic Bowls × 120, Woven Baskets × 40</td>
+                  <td class="px-gutter-md py-3.5 font-body text-body-sm text-on-surface-variant tabular-nums">30 Dec 2026</td>
+                  <td class="px-gutter-md py-3.5">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-info-soft text-on-info-soft font-label text-label-sm">
+                      <span class="w-1.5 h-1.5 rounded-full bg-info"></span> In production
+                    </span>
+                  </td>
+                  <td class="px-gutter-md py-3.5 font-title text-title-sm text-on-surface text-end tabular-nums price-val" data-mad="19200">19,200 MAD</td>
+                </tr>
+                <tr class="hover:bg-surface-container-low transition-colors duration-state-change">
+                  <td class="px-gutter-md py-3.5 font-mono text-mono-sm text-on-surface">ORD-2027-087</td>
+                  <td class="px-gutter-md py-3.5 font-title text-title-sm text-on-surface">Natura Provence Paris <span class="text-on-surface-variant font-body">(FR)</span></td>
+                  <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-variant">Taliouine Saffron 50g × 30, Olive Oil × 60</td>
+                  <td class="px-gutter-md py-3.5 font-body text-body-sm text-on-surface-variant tabular-nums">28 Dec 2026</td>
+                  <td class="px-gutter-md py-3.5">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-soft text-on-success-soft font-label text-label-sm">
+                      <span class="w-1.5 h-1.5 rounded-full bg-success"></span> Confirmed
+                    </span>
+                  </td>
+                  <td class="px-gutter-md py-3.5 font-title text-title-sm text-on-surface text-end tabular-nums price-val" data-mad="34500">34,500 MAD</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function toggleMobileSidebar() {
+      const sb = document.getElementById('app-sidebar');
+      const bd = document.getElementById('mobile-backdrop');
+      sb.classList.toggle('-translate-x-full');
+      bd.classList.toggle('hidden');
+    }
+    function toggleSidebarCollapse() {
+      const sb = document.getElementById('app-sidebar');
+      sb.classList.toggle('lg:w-20');
+      sb.classList.toggle('w-64');
+    }
+    function toggleNotifications() {
+      const pop = document.getElementById('notif-popover');
+      pop.hidden = !pop.hidden;
+    }
+    const rates = { MAD: 1, EUR: 0.092, USD: 0.10 };
+    const symbols = { MAD: 'MAD', EUR: '€', USD: '$' };
+    function updateCurrency(curr) {
+      document.querySelectorAll('.price-val').forEach(el => {
+        const mad = Number(el.dataset.mad);
+        const val = Math.round(mad * rates[curr]).toLocaleString();
+        el.textContent = curr === 'MAD' ? `${val} MAD` : `${symbols[curr]}${val}`;
+      });
+      document.querySelectorAll('.price-val-inline').forEach(el => {
+        const mad = Number(el.dataset.mad);
+        const val = Math.round(mad * rates[curr]).toLocaleString();
+        el.textContent = curr === 'MAD' ? `Value: ${val} MAD` : `Value: ${symbols[curr]}${val}`;
+      });
+    }
+    const i18n = {
+      en: { nav_dashboard: 'Dashboard', nav_products: 'Products', nav_orders: 'Orders', nav_production: 'Production', nav_inventory: 'Inventory', nav_catalogue: 'Public catalogue', welcome_title: 'Good morning, Tazart Cooperative', welcome_sub: 'Marrakech regional operations · Friday, 1 Jan 2027', btn_new_quote: 'Create quotation', btn_new_product: 'Create product', kpi_sales: 'Total wholesale sales', kpi_orders: 'Pending wholesale orders', kpi_stock: 'Products in stock', kpi_alerts: 'Low stock alerts', chart_title: 'Wholesale revenue trend', prod_overview: 'Production overview', recent_orders: 'Recent wholesale orders' },
+      fr: { nav_dashboard: 'Tableau de bord', nav_products: 'Produits', nav_orders: 'Commandes', nav_production: 'Production', nav_inventory: 'Inventaire', nav_catalogue: 'Catalogue public', welcome_title: 'Bonjour, Coopérative Tazart', welcome_sub: 'Opérations régionales Marrakech · Vendredi 1 janv. 2027', btn_new_quote: 'Créer un devis', btn_new_product: 'Nouveau produit', kpi_sales: 'Ventes en gros totales', kpi_orders: 'Commandes en attente', kpi_stock: 'Produits en stock', kpi_alerts: 'Alertes stock bas', chart_title: 'Tendance du chiffre d\'affaires', prod_overview: 'Aperçu de production', recent_orders: 'Commandes récentes' },
+      ar: { nav_dashboard: 'لوحة القيادة', nav_products: 'المنتجات', nav_orders: 'الطلبات', nav_production: 'الإنتاج', nav_inventory: 'المخزون', nav_catalogue: 'الكتالوج العام', welcome_title: 'صباح الخير، تعاونية تازارت', welcome_sub: 'عمليات مراكش الجهوية · الجمعة 1 يناير 2027', btn_new_quote: 'إنشاء عرض سعر', btn_new_product: 'إضافة منتج', kpi_sales: 'إجمالي مبيعات الجملة', kpi_orders: 'الطلبات المعلقة', kpi_stock: 'المنتجات في المخزون', kpi_alerts: 'تنبيهات انخفاض المخزون', chart_title: 'اتجاه إيرادات الجملة', prod_overview: 'نظرة عامة على الإنتاج', recent_orders: 'أحدث طلبات الجملة' }
+    };
+    function updateLanguage(lang) {
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      const dict = i18n[lang] || i18n.en;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (dict[key]) el.textContent = dict[key];
+      });
+    }
+  </script>
+
+
+</body></html>
