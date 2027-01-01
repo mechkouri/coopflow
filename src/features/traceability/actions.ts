@@ -2,8 +2,9 @@
 import { revalidatePath } from "next/cache";
 import { requireOrg } from "@/lib/auth/context";
 import { done, fail, failFrom, parse, type ActionResult } from "@/lib/utils/action";
+import { uuid } from "@/lib/validations/common";
 import { uploadFile } from "@/lib/utils/upload";
-import { publicationSchema } from "./schemas";
+import { bestBeforeSchema, publicationSchema } from "./schemas";
 
 const refresh = () => revalidatePath("/", "layout");
 
@@ -17,6 +18,17 @@ export async function savePublication(batchId: string, input: unknown): Promise<
   const result = existing.data
     ? await supabase.from("batch_publications").update(row).eq("batch_id", batchId).eq("organization_id", org.id)
     : await supabase.from("batch_publications").insert({ ...row, batch_id: batchId, organization_id: org.id });
+  if (result.error) return failFrom(result.error);
+  refresh();
+  return done();
+}
+
+export async function saveBestBefore(batchId: string, input: unknown): Promise<ActionResult> {
+  const { supabase, can } = await requireOrg();
+  if (!can("production.write") || !uuid.safeParse(batchId).success) return fail("forbidden");
+  const { data, error } = parse(bestBeforeSchema, input);
+  if (error) return error;
+  const result = await supabase.rpc("set_best_before", { p_batch: batchId, p_date: data.best_before || null });
   if (result.error) return failFrom(result.error);
   refresh();
   return done();

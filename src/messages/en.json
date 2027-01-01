@@ -480,7 +480,11 @@
     "onHand": "On hand",
     "onHandAt": "At {location}",
     "health": "Level",
-    "low": "Low stock"
+    "low": "Low stock",
+    "allProducts": "Products",
+    "daysLeft": "Days of stock left",
+    "recordShort": "Record",
+    "nothingAtLevel": "No product at this level"
   },
   "health": {
     "healthy": "Healthy",
@@ -524,7 +528,16 @@
     "rotate": "Replace link",
     "rotateBody": "Every QR code already printed for this batch will stop working.",
     "disabledTitle": "Not published",
-    "disabledBody": "Publish the page to get its QR code."
+    "disabledBody": "Publish the page to get its QR code.",
+    "bestBefore": "Best before",
+    "bestBeforeHint": "Shown on the label and the public page. Leave empty if it does not apply.",
+    "freshness": "Freshness",
+    "noneExpiry": "No batch matches this date filter",
+    "whereTitle": "Where it went",
+    "whereHint": "Orders linked to this batch, to reach buyers quickly if there is a problem. Link batches from the order page.",
+    "whereEmpty": "No order linked yet",
+    "whereEmptyBody": "Open an order and link this batch to it.",
+    "contactMessage": "Hello, this is {organization} about batch {batch} ({product}) from your order {order}."
   },
   "visibility": {
     "active": "Published",
@@ -534,7 +547,8 @@
     "productionDate": "Production date",
     "story": "Product story",
     "stages": "Production stages",
-    "unverified": "Documents are provided by the cooperative and are not verified by CoopFlow."
+    "unverified": "Documents are provided by the cooperative and are not verified by CoopFlow.",
+    "share": "Share on WhatsApp"
   },
   "dashboard": {
     "morning": "Good morning, {name}",
@@ -734,7 +748,8 @@
     "organization_immutable": "A record cannot be moved to another cooperative.",
     "unexpected": "Something went wrong. Please try again.",
     "order_not_payable": "Payments can be recorded once the order is confirmed.",
-    "overpayment": "That is more than the buyer still owes."
+    "overpayment": "That is more than the buyer still owes.",
+    "invalid_best_before": "The best-before date cannot be earlier than the start of the batch."
   },
   "command": {
     "title": "Quick actions",
@@ -863,5 +878,10 @@
     "late": "Late from buyers: {amount}",
     "owed": "Owed to members: {amount}",
     "permits": "{count, plural, one {# permit expires within 60 days or has expired} other {# permits expire within 60 days or have expired}}"
+  },
+  "expiry": {
+    "fresh": "Good",
+    "expiring": "Expires soon",
+    "expired": "Past date"
   }
 }

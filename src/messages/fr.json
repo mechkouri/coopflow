@@ -480,7 +480,11 @@
     "onHand": "En stock",
     "onHandAt": "À {location}",
     "health": "Niveau",
-    "low": "Stock bas"
+    "low": "Stock bas",
+    "allProducts": "Produits",
+    "daysLeft": "Jours de stock restants",
+    "recordShort": "Saisir",
+    "nothingAtLevel": "Aucun produit à ce niveau"
   },
   "health": {
     "healthy": "Suffisant",
@@ -524,7 +528,16 @@
     "rotate": "Remplacer le lien",
     "rotateBody": "Tous les QR déjà imprimés pour ce lot ne fonctionneront plus.",
     "disabledTitle": "Non publiée",
-    "disabledBody": "Publiez la page pour obtenir son QR code."
+    "disabledBody": "Publiez la page pour obtenir son QR code.",
+    "bestBefore": "À consommer de préférence avant",
+    "bestBeforeHint": "Affichée sur l’étiquette et la page publique. Laissez vide si sans objet.",
+    "freshness": "Fraîcheur",
+    "noneExpiry": "Aucun lot ne correspond à ce filtre",
+    "whereTitle": "Où il est parti",
+    "whereHint": "Commandes liées à ce lot, pour joindre vite les acheteurs en cas de problème. Liez les lots depuis la commande.",
+    "whereEmpty": "Aucune commande liée",
+    "whereEmptyBody": "Ouvrez une commande et liez-y ce lot.",
+    "contactMessage": "Bonjour, ici {organization} au sujet du lot {batch} ({product}) de votre commande {order}."
   },
   "visibility": {
     "active": "Publiée",
@@ -534,7 +547,8 @@
     "productionDate": "Date de production",
     "story": "Histoire du produit",
     "stages": "Étapes de production",
-    "unverified": "Documents fournis par la coopérative, non vérifiés par CoopFlow."
+    "unverified": "Documents fournis par la coopérative, non vérifiés par CoopFlow.",
+    "share": "Partager sur WhatsApp"
   },
   "dashboard": {
     "morning": "Bonjour, {name}",
@@ -734,7 +748,8 @@
     "organization_immutable": "Un élément ne peut pas changer de coopérative.",
     "unexpected": "Une erreur est survenue. Réessayez.",
     "order_not_payable": "Les paiements s’enregistrent une fois la commande confirmée.",
-    "overpayment": "C’est plus que ce que l’acheteur doit encore."
+    "overpayment": "C’est plus que ce que l’acheteur doit encore.",
+    "invalid_best_before": "La date de durabilité ne peut pas précéder le début du lot."
   },
   "command": {
     "title": "Actions rapides",
@@ -863,5 +878,10 @@
     "late": "Retards des acheteurs : {amount}",
     "owed": "Dû aux membres : {amount}",
     "permits": "{count, plural, one {# autorisation expirée ou à moins de 60 jours} other {# autorisations expirées ou à moins de 60 jours}}"
+  },
+  "expiry": {
+    "fresh": "Bon",
+    "expiring": "Bientôt périmé",
+    "expired": "Date dépassée"
   }
 }

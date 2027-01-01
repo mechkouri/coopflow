@@ -24,3 +24,8 @@ Storage: `media` (public images, 5 MB) and `documents` (private PDF or image, 10
 ## Checking a deployment
 Run `scripts/schema-fingerprint.sql` on the database and compare with `node scripts/schema-fingerprint.ts`.
 On 2027-01-01 the hosted project matched in all nine categories.
+
+## Best-before and stock health (20270101200000)
+
+- `production_batches.best_before`: optional date, set with `set_best_before` (owner, admin, production), also on completed batches. Shown on labels and the public batch page.
+- `product_stock_health` view (caller's row level security): stock per product, level (healthy, low, out) and days of stock left at the pace of shipments and issues over the last 90 days (at least a 14-day window).

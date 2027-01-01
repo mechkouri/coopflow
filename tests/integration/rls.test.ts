@@ -333,3 +333,23 @@ describe("members, payments, permits and costs", () => {
     expect(await db.as(u.outsider, "select 1 from public.permits union all select 1 from public.product_costs")).toHaveLength(0);
   });
 });
+
+describe("best-before and stock health", () => {
+  const health = (user: string) => db.as<{ level: string; days_left: number | null }>(user, "select level, days_left from public.product_stock_health where product_id = $1", [productA]);
+
+  it("keeps stock health inside the organization and away from visitors", async () => {
+    expect(await health(u.viewer)).toHaveLength(1);
+    expect(await health(u.outsider)).toEqual([]);
+    await expect(db.as(null, "select * from public.product_stock_health")).rejects.toThrow(/permission denied/);
+  });
+
+  it("lets production set a best-before date, but not sales or another cooperative", async () => {
+    const batch = await db.value(u.production, "select public.save_batch($1, null, $2)", [orgA, { product_id: productA, planned_quantity: "10" }]);
+    const set = (user: string, date: string) => db.as(user, "select public.set_best_before($1, $2)", [batch, date]);
+    await set(u.production, "2099-01-01");
+    await expect(set(u.sales, "2099-01-01")).rejects.toThrow(/forbidden/);
+    await expect(set(u.outsider, "2099-01-01")).rejects.toThrow(/forbidden|not_found/);
+    await expect(set(u.owner, "2000-01-01")).rejects.toThrow(/invalid_best_before/);
+    expect(await db.value(u.viewer, "select best_before::text from public.production_batches where id = $1", [batch])).toBe("2099-01-01");
+  });
+});
