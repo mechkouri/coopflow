@@ -22,7 +22,8 @@ export function ActionButton({ action, children, confirm, success, redirectTo, v
     setOpen(false);
     if (!result.ok) return void toast.error(t(`errors.${result.error}`));
     toast.success(success ?? t("common.saved"));
-    if (redirectTo) router.push(redirectTo);
+    // ":id" in the target is replaced with the id the action returned.
+    if (redirectTo) router.push(redirectTo.replace(":id", result.id ?? ""));
     else router.refresh();
   });
 

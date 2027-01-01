@@ -14,5 +14,8 @@ Source: the Stitch designs in `design-reference/`. Tokens are in `src/app/global
 Type: Inter, Noto Sans Arabic for Arabic, JetBrains Mono for references. Sidebar collapses on desktop and
 becomes a drawer on small screens. Layout uses logical properties so right-to-left needs no separate styles.
 
-Product photographs are generated images without labels or text, because the original mock-up labels carried
-certification-style claims. They are placeholders, not photographs of real goods.
+Accessibility and phone rules: targets at least 24 px (WCAG 2.5.8); the sticky header never covers the focused
+element (2.4.11); inputs use 16 px text on phones so they do not zoom; tables become labelled cards below 768 px.
+
+Demo photographs are free-licence Unsplash photos without labels or text (see IMAGE_CREDITS.md), because labelled
+mock-ups carried certification-style claims. They are placeholders, not photographs of real goods.

@@ -11,7 +11,7 @@ Arabic (right-to-left). Default currency MAD; currencies are never converted or 
 ## Status
 
 Early build. Public pages, database rules and business operations are tested. The signed-in screens compile and
-are type-checked but have **not yet been exercised in a browser**. It is **not deployed** and not production-ready.
+are type-checked; the main flows were walked through once by hand, not yet by automated tests. It is **not deployed** and not production-ready.
 See [docs/TESTING_PLAN.md](docs/TESTING_PLAN.md) and [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Stack
@@ -49,4 +49,4 @@ Supabase's built-in email sender is heavily limited; configure your own SMTP bef
 
 [Product](docs/PRODUCT_SPEC.md) · [Architecture](docs/TECHNICAL_ARCHITECTURE.md) · [Database](docs/DATABASE_SCHEMA.md) ·
 [Roles](docs/USER_ROLES.md) · [Design](docs/DESIGN_SYSTEM.md) · [User flows](docs/USER_FLOWS.md) ·
-[Security](docs/SECURITY.md) · [Deployment](docs/DEPLOYMENT.md) · [Integrations](docs/API_INTEGRATIONS.md)
+[Security](docs/SECURITY.md) · [Deployment](docs/DEPLOYMENT.md) · [Integrations](docs/API_INTEGRATIONS.md) · [Image credits](docs/IMAGE_CREDITS.md)

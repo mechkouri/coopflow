@@ -78,14 +78,14 @@ export function AppShell({ children, userName, role, org, organizations, counts,
       </aside>
 
       <Dialog open={mobile} onOpenChange={setMobile} side="start" title="CoopFlow">
-        <div className="space-y-4">{links(false)}{card(false)}</div>
+        <div className="space-y-4">{links(false)}<div className="sm:hidden"><LanguageSwitcher /></div>{card(false)}</div>
       </Dialog>
 
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="no-print sticky top-0 z-30 flex h-16 items-center gap-2 border-b border-line bg-surface px-4 md:gap-3 md:px-6">
           <button type="button" className="rounded-md p-2 hover:bg-muted lg:hidden" onClick={() => setMobile(true)} aria-label={t("nav.openMenu")}><MenuIcon className="size-5" /></button>
           <Menu trigger={
-            <button type="button" className="flex h-8 max-w-52 items-center gap-2 rounded-md border border-line bg-canvas px-3 text-xs font-medium" aria-label={t("nav.switchWorkspace")}>
+            <button type="button" className="flex h-9 min-w-0 max-w-52 items-center gap-2 rounded-md border border-line bg-canvas px-3 text-xs font-medium" aria-label={t("nav.switchWorkspace")}>
               <span className="size-2 shrink-0 rounded-full bg-primary" /><span className="truncate">{org.name}</span><ChevronsUpDown className="size-3 shrink-0 text-ink-soft" />
             </button>}>
             {organizations.map((o) => (
@@ -103,7 +103,7 @@ export function AppShell({ children, userName, role, org, organizations, counts,
           </form>
           <div className="ms-auto flex items-center gap-2">
             <Link href="/search" className="rounded-md p-2 hover:bg-muted md:hidden" aria-label={t("nav.search")}><Search className="size-5" /></Link>
-            <LanguageSwitcher />
+            <span className="hidden sm:block"><LanguageSwitcher /></span>
             <Link href="/notifications" className="relative rounded-md p-2 hover:bg-muted" aria-label={t("nav.unread", { count: counts.unread })}>
               <Bell className="size-[18px]" />{counts.unread > 0 && <span className="absolute end-1.5 top-1.5 size-2 rounded-full bg-terracotta" />}
             </Link>
