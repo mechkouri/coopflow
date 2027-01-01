@@ -3,7 +3,7 @@ const known = [
   "not_authenticated", "forbidden", "not_found", "workspace_limit", "invalid_email", "already_member", "rate_limited",
   "invitation_invalid", "invitation_email_mismatch", "last_owner", "order_items_required", "invalid_status", "order_locked",
   "product_not_found", "discount_exceeds_subtotal", "location_not_found", "insufficient_stock", "invalid_transition",
-  "batch_locked", "completed_quantity_required", "invalid_movement_type", "invalid_quantity", "note_required", "same_location",
+  "batch_locked", "invalid_best_before", "completed_quantity_required", "invalid_movement_type", "invalid_quantity", "note_required", "same_location",
   "already_converted", "unit_locked", "mixed_currencies",
   "order_not_payable", "overpayment",
 ] as const;

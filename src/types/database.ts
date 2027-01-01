@@ -1044,6 +1044,7 @@ export type Database = {
           start_date: string | null;
           expected_date: string | null;
           completed_at: string | null;
+          best_before: string | null;
           status: Database["public"]["Enums"]["batch_status"];
           assigned_to: string | null;
           internal_notes: string | null;
@@ -1064,6 +1065,7 @@ export type Database = {
           start_date?: string | null;
           expected_date?: string | null;
           completed_at?: string | null;
+          best_before?: string | null;
           status?: Database["public"]["Enums"]["batch_status"];
           assigned_to?: string | null;
           internal_notes?: string | null;
@@ -1084,6 +1086,7 @@ export type Database = {
           start_date?: string | null;
           expected_date?: string | null;
           completed_at?: string | null;
+          best_before?: string | null;
           status?: Database["public"]["Enums"]["batch_status"];
           assigned_to?: string | null;
           internal_notes?: string | null;
@@ -1303,6 +1306,21 @@ export type Database = {
       };
     };
     Views: {
+      product_stock_health: {
+        Row: {
+          organization_id: string;
+          product_id: string;
+          name: string;
+          sku: string;
+          unit: string;
+          quantity: number;
+          level: string;
+          days_left: number | null;
+        };
+        Relationships: [
+
+        ];
+      };
       buyer_stats: {
         Row: {
           organization_id: string;
@@ -1376,6 +1394,7 @@ export type Database = {
       rotate_trace_token: { Args: { p_batch: string | null }; Returns: string };
       save_batch: { Args: { p_org: string; p_batch: string | null; p: Json }; Returns: string };
       save_order: { Args: { p_org: string; p_order: string | null; p: Json }; Returns: string };
+      set_best_before: { Args: { p_batch: string; p_date: string | null }; Returns: undefined };
       set_batch_status: { Args: { p_batch: string | null; p_status: Database["public"]["Enums"]["batch_status"]; p_location?: string | null; p_note?: string | null }; Returns: undefined };
       set_order_status: { Args: { p_order: string | null; p_status: Database["public"]["Enums"]["order_status"]; p_note?: string | null }; Returns: undefined };
       set_quote_status: { Args: { p_id: string; p_status: Database["public"]["Enums"]["quote_status"] }; Returns: undefined };

@@ -14,6 +14,7 @@ export const statusTone: Record<string, Tone> = {
   planned: "neutral", in_progress: "info", quality_check: "warning", completed: "success",
   active: "success", archived: "neutral", new: "accent", reviewing: "info", converted: "success", rejected: "neutral", spam: "danger",
   healthy: "success", low: "warning", out: "danger",
+  fresh: "success", expiring: "warning", expired: "danger",
 };
 
 export function Pill({ tone = "neutral", children, className }: { tone?: Tone; children: React.ReactNode; className?: string }) {

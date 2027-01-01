@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { formatDate } from "@/lib/formatters";
 import { PageHeader } from "@/components/shared/page-header";
 import { PrintButton } from "@/components/shared/print-button";
 import { requireOrg } from "@/lib/auth/context";
@@ -11,7 +12,8 @@ export default async function LabelPage({ params }: { params: Promise<{ id: stri
   if (!uuid.safeParse(id).success) notFound();
   const { supabase, org } = await requireOrg();
   const t = await getTranslations("traceability");
-  const { data: b } = await supabase.from("production_batches").select("id, number, products(name), batch_publications(token, is_enabled)").eq("id", id).eq("organization_id", org.id).maybeSingle();
+  const locale = await getLocale();
+  const { data: b } = await supabase.from("production_batches").select("id, number, best_before, products(name), batch_publications(token, is_enabled)").eq("id", id).eq("organization_id", org.id).maybeSingle();
   const publication = b && [b.batch_publications].flat()[0];
   if (!b || !publication?.is_enabled) notFound();
   const qr = await traceQr(publication.token);
@@ -27,6 +29,7 @@ export default async function LabelPage({ params }: { params: Promise<{ id: stri
               <p className="truncate font-semibold">{org.name}</p>
               <p className="line-clamp-2">{b.products?.name}</p>
               <p className="font-mono" dir="ltr">{b.number}</p>
+              {b.best_before && <p>{t("bestBefore")}: <bdi>{formatDate(b.best_before, locale)}</bdi></p>}
               <p className="text-ink-soft">{t("scan")}</p>
             </div>
           </li>

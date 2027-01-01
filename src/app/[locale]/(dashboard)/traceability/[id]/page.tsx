@@ -1,17 +1,21 @@
 import { notFound } from "next/navigation";
-import { Download, Eye, EyeOff, FileText, Printer, RefreshCw, Trash2 } from "lucide-react";
-import { getTranslations } from "next-intl/server";
+import { Download, Eye, EyeOff, FileText, MessageCircle, Printer, RefreshCw, Trash2, Truck } from "lucide-react";
+import { getLocale, getTranslations } from "next-intl/server";
+import { formatDate, formatNumber } from "@/lib/formatters";
+import { Link } from "@/lib/i18n/routing";
+import { bestBeforeState, todayIn } from "@/lib/utils/best-before";
+import { whatsappLink } from "@/lib/utils/whatsapp";
 import { PageHeader } from "@/components/shared/page-header";
 import { EmptyState, LinkButton } from "@/components/shared/blocks";
 import { ActionButton } from "@/components/shared/action-button";
 import { UploadForm } from "@/components/shared/upload-form";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { buttonStyles } from "@/components/ui/button";
-import { Pill } from "@/components/ui/status";
+import { Pill, statusTone } from "@/components/ui/status";
 import { requireOrg } from "@/lib/auth/context";
 import { uuid } from "@/lib/validations/common";
 import { addDocument, removeDocument, rotateToken, setDocumentPublic } from "@/features/traceability/actions";
-import { PublicationForm } from "@/features/traceability/forms";
+import { BestBeforeForm, PublicationForm } from "@/features/traceability/forms";
 import { traceQr, traceUrl } from "@/features/traceability/qr";
 
 export default async function BatchTracePage({ params }: { params: Promise<{ id: string }> }) {
@@ -19,12 +23,17 @@ export default async function BatchTracePage({ params }: { params: Promise<{ id:
   if (!uuid.safeParse(id).success) notFound();
   const { supabase, org, can } = await requireOrg();
   const t = await getTranslations();
-  const { data: b } = await supabase.from("production_batches").select("id, number, products(name)").eq("id", id).eq("organization_id", org.id).maybeSingle();
+  const { data: b } = await supabase.from("production_batches").select("id, number, unit, status, best_before, completed_quantity, product_id, products(name)").eq("id", id).eq("organization_id", org.id).maybeSingle();
   if (!b) notFound();
-  const [publication, documents] = await Promise.all([
+  const locale = await getLocale();
+  const [publication, documents, links] = await Promise.all([
     supabase.from("batch_publications").select("*").eq("batch_id", b.id).maybeSingle(),
     supabase.from("batch_documents").select("*").eq("batch_id", b.id).order("created_at"),
+    supabase.from("order_batch_links").select("order_id, orders(number, status, buyers(company_name, contact_name, phone, email, country), order_items(product_id, quantity))").eq("batch_id", b.id),
   ]);
+  if (links.error) throw links.error;
+  const unit = t.has(`units.${b.unit}`) ? t(`units.${b.unit}`) : b.unit;
+  const expiry = b.best_before ? bestBeforeState(b.best_before, todayIn(org.timezone)) : null;
   const p = publication.data;
   const write = can("traceability.write");
   const qr = p?.is_enabled ? await traceQr(p.token) : null;
@@ -35,6 +44,30 @@ export default async function BatchTracePage({ params }: { params: Promise<{ id:
         actions={<LinkButton href={`/production/${b.id}`} variant="outline">{t("batch.details")}</LinkButton>} />
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="space-y-6">
+          <Card><CardHeader title={t("traceability.bestBefore")} action={expiry && <Pill tone={statusTone[expiry.state]}>{t(`expiry.${expiry.state}`)}</Pill>} /><CardBody>
+            {can("production.write") && b.status !== "cancelled" ? <BestBeforeForm key={b.best_before ?? ""} batchId={b.id} value={b.best_before ?? ""} />
+              : <p>{formatDate(b.best_before, locale, "long")}</p>}
+          </CardBody></Card>
+          <Card><CardHeader title={t("traceability.whereTitle")} description={t("traceability.whereHint")} /><CardBody className="space-y-3">
+            {links.data.length ? (
+              <ul className="divide-y divide-line">{links.data.map((l) => {
+                const order = l.orders!;
+                const buyer = order.buyers!;
+                const quantity = order.order_items.filter((i) => i.product_id === b.product_id).reduce((a, i) => a + Math.round(i.quantity * 1000), 0) / 1000;
+                const message = t("traceability.contactMessage", { batch: b.number, product: b.products?.name ?? "", order: order.number, organization: org.name });
+                return (
+                  <li key={l.order_id} className="flex flex-wrap items-center gap-3 py-2">
+                    <div className="min-w-0 flex-1">
+                      <p className="font-semibold">{buyer.company_name}</p>
+                      <p className="text-[13px] text-ink-soft"><Link href={`/orders/${l.order_id}`} className="font-mono text-primary" dir="ltr">{order.number}</Link> · {t(`orderStatus.${order.status}`)}{quantity > 0 ? ` · ${formatNumber(quantity, locale)} ${unit}` : ""}</p>
+                      <p className="text-[13px] text-ink-soft" dir="ltr">{[buyer.phone, buyer.email].filter(Boolean).join(" · ")}</p>
+                    </div>
+                    <a href={whatsappLink(message, buyer.phone, buyer.country)} target="_blank" rel="noreferrer" className={buttonStyles({ variant: "outline", size: "sm" })}><MessageCircle className="size-4" />WhatsApp</a>
+                  </li>
+                );
+              })}</ul>
+            ) : <EmptyState icon={Truck} title={t("traceability.whereEmpty")} description={t("traceability.whereEmptyBody")} />}
+          </CardBody></Card>
           <Card><CardHeader title={t("traceability.publicPage")} /><CardBody>
             {write ? <PublicationForm batchId={b.id} defaults={{ is_enabled: p?.is_enabled ?? false, show_dates: p?.show_dates ?? true, show_stages: p?.show_stages ?? true, show_origin: p?.show_origin ?? true, story: p?.story ?? "" }} />
               : <p className="text-ink-soft">{t("errors.forbidden")}</p>}
