@@ -11,7 +11,7 @@ Arabic (right-to-left). Default currency MAD; currencies are never converted or 
 ## Status
 
 Early build. Public pages, database rules and business operations are tested. The signed-in screens compile and
-are type-checked; the main flows were walked through once by hand, not yet by automated tests. It is live at https://coopflow.saidmechkouri.workers.dev but not production-ready.
+are type-checked; the main flows were walked through once by hand, not yet by automated tests. It is live at https://coopflow.pages.dev but not production-ready.
 See [docs/TESTING_PLAN.md](docs/TESTING_PLAN.md) and [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Stack

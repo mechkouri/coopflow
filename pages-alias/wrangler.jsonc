@@ -1,0 +1,7 @@
+{
+  // Gives the app the short address coopflow.pages.dev. The app itself runs in the "coopflow" Worker.
+  "name": "coopflow",
+  "pages_build_output_dir": "public",
+  "compatibility_date": "2026-12-01",
+  "services": [{ "binding": "APP", "service": "coopflow" }]
+}

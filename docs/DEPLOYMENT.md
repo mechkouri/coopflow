@@ -1,6 +1,9 @@
 # Deployment
 
-Live at https://coopflow.saidmechkouri.workers.dev (Cloudflare Workers through OpenNext, Supabase for data).
+Live at https://coopflow.pages.dev (Cloudflare Workers through OpenNext, Supabase for data).
+The app runs in the `coopflow` Worker. The short address is a Pages project in `pages-alias/` that forwards every
+request to it; it only needs redeploying if that folder changes (`cd pages-alias && npx wrangler pages deploy`).
+It uses the older Pages product, which Cloudflare now steers away from.
 GitHub Pages cannot host it: the app renders on a server.
 
 ## Deploy
