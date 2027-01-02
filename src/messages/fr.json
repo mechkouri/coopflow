@@ -307,6 +307,12 @@
     "other": "Autre"
   },
   "order": {
+    "late": "En retard",
+    "nextStep": "Étape suivante",
+    "repeatLast": "Reprendre la dernière commande de cet acheteur",
+    "available": "En stock : {quantity}",
+    "moreDetails": "Livraison, notes et responsable",
+    "saveConfirm": "Enregistrer et confirmer",
     "title": "Commandes de gros",
     "subtitle": "De la demande à la livraison.",
     "create": "Créer une commande",

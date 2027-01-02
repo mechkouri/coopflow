@@ -15,11 +15,11 @@ import { cn } from "@/lib/utils/cn";
 // Columns are plain data so that Server Components can describe them.
 export type Column = {
   key: string; header: string; sort?: string; align?: "end";
-  type?: "text" | "mono" | "money" | "number" | "date" | "status" | "title";
+  type?: "text" | "mono" | "money" | "number" | "date" | "status" | "title" | "node";
   /** row key holding a secondary line, currency, unit, image or link */
   sub?: string; currency?: string; unit?: string; image?: string; href?: string; statusNs?: string; tone?: string;
 };
-export type Row = Record<string, string | number | boolean | null | undefined>;
+export type Row = Record<string, React.ReactNode>;
 export type Filter = { param: string; options: { value: string; label: string }[] };
 
 export function DataTable({ columns, rows, total, page, pageSize, search, filters, empty, toolbar }: {
@@ -41,6 +41,8 @@ export function DataTable({ columns, rows, total, page, pageSize, search, filter
   };
 
   const cell = (col: Column, row: Row): React.ReactNode => {
+    // "node" cells are rendered by the page itself, for example a row action.
+    if (col.type === "node") return row[col.key];
     const value = row[col.key];
     const href = col.href ? (row[col.href] as string) : undefined;
     let content: React.ReactNode = value == null || value === "" ? "—" : String(value);
@@ -60,7 +62,7 @@ export function DataTable({ columns, rows, total, page, pageSize, search, filter
             : <span className="size-11 shrink-0 rounded-md bg-muted" />)}
           <div className="min-w-0">
             {href ? <Link href={href} className="font-semibold hover:text-primary">{content}</Link> : <span className="font-semibold">{content}</span>}
-            {col.sub && row[col.sub] && <div className="text-[13px] text-ink-soft">{row[col.sub]}</div>}
+            {col.sub && row[col.sub] ? <div className="text-[13px] text-ink-soft">{row[col.sub]}</div> : null}
           </div>
         </div>
       );

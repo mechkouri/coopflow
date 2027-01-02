@@ -307,6 +307,12 @@
     "other": "Other"
   },
   "order": {
+    "late": "Late",
+    "nextStep": "Next step",
+    "repeatLast": "Repeat this buyer's last order",
+    "available": "In stock: {quantity}",
+    "moreDetails": "Delivery, notes and assignment",
+    "saveConfirm": "Save and confirm",
     "title": "Wholesale orders",
     "subtitle": "From first request to delivery.",
     "create": "Create order",

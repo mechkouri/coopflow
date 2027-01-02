@@ -11,7 +11,8 @@ import { formatDate, formatDateTime, formatMoney } from "@/lib/formatters";
 import { buttonStyles } from "@/components/ui/button";
 import { whatsappLink } from "@/lib/utils/whatsapp";
 import { uuid } from "@/lib/validations/common";
-import { orderTransitions } from "@/lib/validations/options";
+import { nextOrderStep, orderTransitions } from "@/lib/validations/options";
+import { OrderProgress } from "@/features/orders/summary";
 import { Link } from "@/lib/i18n/routing";
 import { PaymentsCard } from "@/features/money/payments-card";
 import { linkBatch, setOrderStatus } from "@/features/orders/actions";
@@ -47,13 +48,14 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
           </a>
           <LinkButton href={`/orders/${o.id}/print`} variant="outline"><Printer className="size-4" />{t("order.summary")}</LinkButton>
           {write && (o.status === "draft" || o.status === "requested") && <LinkButton href={`/orders/${o.id}/edit`} variant="outline"><Pencil className="size-4" />{t("common.edit")}</LinkButton>}
-          {write && orderTransitions[o.status].map((next, i) => (
-            <ActionButton key={next} variant={next === "cancelled" ? "danger" : i === 0 ? "primary" : "outline"} action={setOrderStatus.bind(null, o.id, next)}
+          {write && [...orderTransitions[o.status]].sort((a, b) => Number(b === nextOrderStep[o.status]) - Number(a === nextOrderStep[o.status])).map((next) => (
+            <ActionButton key={next} variant={next === "cancelled" ? "danger" : next === nextOrderStep[o.status] ? "primary" : "outline"} action={setOrderStatus.bind(null, o.id, next)}
               confirm={next === "cancelled" || next === "shipped" ? { title: t(`order.action_${next}`), description: t(`order.confirm_${next}`) } : undefined}>
               {t(`order.action_${next}`)}
             </ActionButton>
           ))}
         </>} />
+      <OrderProgress status={o.status} />
       <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
         <div className="space-y-6">
           <Card><CardHeader title={t("order.items")} action={<Pill tone={statusTone[o.status]}>{t(`orderStatus.${o.status}`)}</Pill>} /><CardBody><OrderLines order={o} /></CardBody></Card>
