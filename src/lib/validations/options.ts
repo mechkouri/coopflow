@@ -21,6 +21,14 @@ export const orderTransitions: Record<OrderStatus, OrderStatus[]> = {
   delivered: [],
   cancelled: [],
 };
+/** The usual next step of an order, offered as the one-click action. */
+export const nextOrderStep: Partial<Record<OrderStatus, OrderStatus>> = {
+  draft: "confirmed", requested: "confirmed", confirmed: "in_production", in_production: "ready", ready: "shipped", shipped: "delivered",
+};
+/** Late: the expected delivery day has passed and the goods have not left. Days are ISO strings. */
+export const isLateOrder = (status: OrderStatus, expected: string | null, today: string) =>
+  !!expected && expected < today && !["shipped", "delivered", "cancelled"].includes(status);
+
 export const batchTransitions: Record<BatchStatus, BatchStatus[]> = {
   planned: ["in_progress", "cancelled"],
   in_progress: ["quality_check", "cancelled"],
