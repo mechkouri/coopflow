@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Noto_Sans_Arabic } from "next/font/google";
+import { Cairo, Fraunces, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -8,8 +8,9 @@ import { dirOf, routing } from "@/lib/i18n/routing";
 import { appUrl } from "@/lib/supabase/env";
 import "../globals.css";
 
-const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-inter" });
-const arabic = Noto_Sans_Arabic({ subsets: ["arabic"], variable: "--font-arabic" });
+const sans = Plus_Jakarta_Sans({ subsets: ["latin", "latin-ext"], variable: "--font-body" });
+const display = Fraunces({ subsets: ["latin", "latin-ext"], variable: "--font-title" });
+const arabic = Cairo({ subsets: ["arabic"], variable: "--font-arabic" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains" });
 
 export const viewport: Viewport = { themeColor: "#236B50" };
@@ -25,7 +26,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   return (
-    <html lang={locale} dir={dirOf(locale)} className={`${inter.variable} ${arabic.variable} ${mono.variable}`}>
+    <html lang={locale} dir={dirOf(locale)} className={`${sans.variable} ${display.variable} ${arabic.variable} ${mono.variable}`}>
       <body>
         <NextIntlClientProvider>
           {children}

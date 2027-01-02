@@ -135,12 +135,12 @@ export function AppShell({ children, userName, role, org, organizations, counts,
             </Menu>
           </div>
         </header>
-        <main id="content" className="mx-auto w-full max-w-[1200px] flex-1 px-4 py-6 md:px-8 md:py-8 max-lg:pb-24">{children}</main>
-        <nav aria-label={t("nav.main")} className="no-print fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
+        <main id="content" className="mx-auto w-full max-w-[1200px] flex-1 px-4 py-6 md:px-8 md:py-8 max-lg:pb-28">{children}</main>
+        <nav aria-label={t("nav.main")} className="no-print fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-30 mx-auto grid max-w-md grid-cols-5 rounded-2xl border border-line bg-surface/95 p-1 shadow-pop backdrop-blur lg:hidden">
           {tabs.map(([href, key, Icon, count]) => {
             const active = pathname === href || pathname.startsWith(`${href}/`);
             return (
-              <Link key={href} href={href} aria-current={active ? "page" : undefined} className={cn("relative flex h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-medium", active ? "text-primary" : "text-ink-soft")}>
+              <Link key={href} href={href} aria-current={active ? "page" : undefined} className={cn("relative flex h-14 flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-medium", active ? "bg-primary text-white" : "text-ink-soft")}>
                 <Icon className="size-5" /><span className="max-w-full truncate px-1">{t(`nav.${key}`)}</span>
                 {count ? <span className="absolute end-1/4 top-2 size-2 rounded-full bg-terracotta" /> : null}
               </Link>

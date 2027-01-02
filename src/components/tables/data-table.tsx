@@ -106,18 +106,18 @@ export function DataTable({ columns, rows, total, page, pageSize, search, filter
           </div>
         </div>
       )}
-      <div className="overflow-hidden rounded-lg border border-line bg-surface">
+      <div className={cn("overflow-hidden rounded-xl border border-line bg-surface shadow-card", rows.length > 0 && "max-md:overflow-visible max-md:border-0 max-md:bg-transparent max-md:shadow-none")}>
         {rows.length === 0 ? <EmptyState {...empty} /> : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm max-md:block">
-              <thead className="bg-canvas max-md:block">
+              <thead className="bg-canvas max-md:block max-md:bg-transparent">
                 {table.getHeaderGroups().map((group) => (
                   <tr key={group.id} className="max-md:flex max-md:flex-wrap">
                     {group.headers.map((header) => {
                       const col = header.column.columnDef.meta as Column;
                       return (
                         <th key={header.id} scope="col" aria-sort={col.sort && sort === col.sort ? (dir === "asc" ? "ascending" : "descending") : undefined}
-                          className={cn("border-b border-line px-4 py-2.5 text-start text-xs font-medium text-ink-soft max-md:border-0", col.align === "end" && "text-end")}>
+                          className={cn("border-b border-line px-4 py-2.5 text-start text-xs font-medium text-ink-soft max-md:border-0 max-md:px-2", !col.sort && "max-md:hidden", col.align === "end" && "text-end")}>
                           {col.sort ? (
                             <button type="button" className="inline-flex items-center gap-1 hover:text-ink" onClick={() => go({ sort: col.sort!, dir: sort === col.sort && dir === "asc" ? "desc" : "asc" })}>
                               {flexRender(header.column.columnDef.header, header.getContext())}
@@ -132,7 +132,7 @@ export function DataTable({ columns, rows, total, page, pageSize, search, filter
               </thead>
               <tbody className="max-md:block">
                 {table.getRowModel().rows.map((row) => (
-                  <tr key={row.id} className="border-b border-line last:border-0 hover:bg-canvas max-md:block max-md:py-2">
+                  <tr key={row.id} className="border-b border-line last:border-0 hover:bg-canvas max-md:mb-3 max-md:block max-md:rounded-xl max-md:border max-md:bg-surface max-md:py-3 max-md:shadow-card max-md:last:border">
                     {row.getVisibleCells().map((c) => {
                       const col = c.column.columnDef.meta as Column;
                       return <td key={c.id} data-label={col.type === "title" ? undefined : col.header} className={cn("px-4 py-3 align-middle max-md:flex max-md:items-center max-md:justify-between max-md:gap-3 max-md:py-1 max-md:before:text-xs max-md:before:text-ink-soft max-md:before:content-[attr(data-label)]", col.align === "end" && "tabular text-end font-medium whitespace-nowrap")}>{flexRender(c.column.columnDef.cell, c.getContext())}</td>;

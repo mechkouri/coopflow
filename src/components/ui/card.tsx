@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils/cn";
 
 export function Card({ className, ...props }: React.ComponentProps<"section">) {
-  return <section className={cn("rounded-lg border border-line bg-surface", className)} {...props} />;
+  return <section className={cn("rounded-xl border border-line bg-surface shadow-card", className)} {...props} />;
 }
 export function CardHeader({ title, description, action }: { title: string; description?: string; action?: React.ReactNode }) {
   return (

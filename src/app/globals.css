@@ -21,11 +21,13 @@
   --color-warning-soft: #fef3c7;
   --color-info: #1d5f7a;
   --color-info-soft: #e6f2f6;
-  --font-sans: var(--font-inter), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-body), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-title), var(--font-arabic), ui-serif, Georgia, serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --shadow-card: 0 1px 2px rgb(23 37 31 / 0.04), 0 8px 24px -16px rgb(23 37 31 / 0.14);
   --shadow-pop: 0 8px 24px -4px rgb(23 37 31 / 0.08);
 }
 
@@ -37,6 +39,10 @@ html[dir="rtl"] * { letter-spacing: 0 !important; }
 /* Motion: short and functional. The reduced-motion rule below switches all of it off. */
 @keyframes page-enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .page-enter { animation: page-enter 220ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+/* Eight-point star tiling, a quiet nod to zellige, for dark brand surfaces. */
+.zellige { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' fill='none' stroke='%23ffffff' stroke-opacity='.08'%3E%3Cpath d='M16 16h24v24H16zM28 11l17 17-17 17-17-17zM28 0v11M28 45v11M0 28h11M45 28h11'/%3E%3C/svg%3E"); }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
 .lift { transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease; }
 .lift:hover { transform: translateY(-2px); box-shadow: var(--shadow-pop); border-color: var(--color-sage); }
 button:active:not(:disabled) { transform: scale(0.98); }

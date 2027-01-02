@@ -18,10 +18,10 @@ export function PageHeader({ title, description, actions, breadcrumbs }: {
       )}
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight md:text-[28px] md:leading-9">{title}</h1>
+          <h1 className="font-display text-[26px] font-semibold leading-8 tracking-tight md:text-[32px] md:leading-10">{title}</h1>
           {description && <p className="mt-1 text-ink-soft">{description}</p>}
         </div>
-        {actions && <div className="no-print flex flex-wrap gap-2">{actions}</div>}
+        {actions && <div className="no-print flex flex-wrap gap-2 max-sm:w-full max-sm:*:grow">{actions}</div>}
       </div>
     </header>
   );
