@@ -41,7 +41,7 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
       <PageHeader title={t("analytics.title")} description={t("analytics.subtitle")}
         actions={<a download href={`/api/export/sales?from=${range.from}&to=${range.to}`} className={buttonStyles({ variant: "outline" })}><Download className="size-4" />CSV</a>} />
       <RangeFilter {...range} />
-      <div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mb-6 grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard label={t("dashboard.confirmedSales")} value={<span className="text-lg">{report.sales_totals.map((s) => money(s.total, s.currency)).join(" · ") || money(0, org.currency)}</span>} />
         <StatCard label={t("analytics.orders")} value={formatNumber(Object.values(report.orders_by_status).reduce((a, b) => a + b, 0), locale)} hint={t("analytics.deliveredCount", { count: report.orders_by_status.delivered ?? 0 })} />
         <StatCard label={t("dashboard.pendingOrders")} value={formatNumber(report.pending_orders, locale)} />

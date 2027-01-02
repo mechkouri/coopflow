@@ -157,7 +157,7 @@ export function OrderForm({ id, defaults, buyers, products, members, stock, last
       </div>
       {failure && <p role="alert" className="rounded-md bg-danger-soft px-3 py-2 text-sm">{t(`errors.${failure}`)}</p>}
       {/* stays in reach on long orders */}
-      <div className="sticky bottom-0 z-10 flex flex-wrap items-center justify-end gap-3 rounded-lg border border-line bg-surface p-3">
+      <div className="sticky bottom-0 z-10 max-lg:bottom-[calc(5.5rem+env(safe-area-inset-bottom))] flex flex-wrap items-center justify-end gap-3 rounded-lg border border-line bg-surface p-3">
         <span className="tabular me-auto font-semibold">{t("order.total")}: {money(totals.total)}</span>
         {!id && <Button variant="outline" disabled={pending} onClick={save(true)}>{t("order.saveConfirm")}</Button>}
         <Button type="submit" disabled={pending}>{pending ? t("common.saving") : t("order.save")}</Button>

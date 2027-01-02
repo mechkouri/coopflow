@@ -24,7 +24,7 @@ export default async function PaymentsPage() {
   return (
     <>
       <PageHeader title={t("title")} description={t("subtitle")} />
-      <div className="mb-6 grid gap-4 sm:grid-cols-2">
+      <div className="mb-6 grid grid-cols-2 gap-3 sm:gap-4">
         <StatCard label={t("outstanding")} value={show(rows)} icon={Wallet} />
         <StatCard label={t("overdue")} value={show(late)} icon={TriangleAlert} accent />
       </div>

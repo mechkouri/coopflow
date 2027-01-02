@@ -66,7 +66,17 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
   return (
     <>
       <PageHeader title={t(`dashboard.${greeting}`, { name: org.name })} description={[org.city, formatDate(new Date(), locale, "long", org.timezone)].filter(Boolean).join(" · ")}
-        actions={quick.map(([href, key, Icon], i) => <LinkButton key={href} href={href} variant={i === 0 ? "primary" : "outline"} size="sm"><Icon className="size-4" />{t(key)}</LinkButton>)} />
+        actions={<div className="hidden flex-wrap gap-2 sm:flex">{quick.map(([href, key, Icon], i) => <LinkButton key={href} href={href} variant={i === 0 ? "primary" : "outline"} size="sm"><Icon className="size-4" />{t(key)}</LinkButton>)}</div>} />
+      {/* phones: the same actions as a swipeable row of tiles */}
+      {quick.length > 0 && (
+        <div className="no-scrollbar -mx-4 mb-5 flex gap-2.5 overflow-x-auto px-4 pb-1 sm:hidden">
+          {quick.map(([href, key, Icon]) => (
+            <Link key={href} href={href} className="flex w-24 shrink-0 flex-col items-center gap-2 rounded-2xl border border-line bg-surface px-2 py-3 text-center text-xs font-semibold shadow-card">
+              <span className="flex size-10 items-center justify-center rounded-full bg-primary-soft text-primary"><Icon className="size-5" /></span>{t(key)}
+            </Link>
+          ))}
+        </div>
+      )}
       {params.welcome && (
         <div role="status" className="mb-6 flex items-start gap-3 rounded-lg bg-primary-soft p-4">
           <CheckCircle2 className="size-5 text-primary" />
@@ -76,8 +86,8 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
       {steps.some((s) => !s.done) && <GettingStarted organizationId={org.id} steps={steps} />}
       <Attention />
       <RangeFilter {...range} />
-      <div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard label={t("dashboard.confirmedSales")} value={<span className={sales.length > 16 ? "text-lg" : undefined}>{sales}</span>} hint={t("dashboard.inPeriod")} icon={Banknote} />
+      <div className="mb-6 grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
+        <StatCard hero label={t("dashboard.confirmedSales")} value={<span className={sales.length > 16 ? "text-lg" : undefined}>{sales}</span>} hint={t("dashboard.inPeriod")} icon={Banknote} />
         <StatCard label={t("dashboard.pendingOrders")} value={formatNumber(report.pending_orders, locale)} hint={t("dashboard.openOrders")} icon={ClipboardList} />
         <StatCard label={t("dashboard.availableStock")} value={<span className={stock.length > 1 ? "text-lg" : undefined}>{stock.slice(0, 2).join(" · ") || "0"}</span>} hint={t("dashboard.activeProducts", { count: report.active_products })} icon={Package} />
         <StatCard label={t("dashboard.lowStock")} value={formatNumber(report.low_stock.length, locale)} hint={report.low_stock.map((p) => p.name).join(", ") || t("dashboard.allStocked")} icon={TriangleAlert} accent={report.low_stock.length > 0} />
@@ -116,11 +126,14 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           <CardBody>
             {orders.data?.length ? (
               <ul className="divide-y divide-line">{orders.data.map((o) => (
-                <li key={o.id} className="grid grid-cols-2 items-center gap-2 py-3 sm:grid-cols-[1fr_2fr_1fr_1fr]">
-                  <Link href={`/orders/${o.id}`} className="font-mono text-xs font-medium hover:text-primary" dir="ltr">{o.number}</Link>
-                  <span className="font-semibold">{o.buyers?.company_name}</span>
-                  <span><Pill tone={statusTone[o.status]}>{t(`orderStatus.${o.status}`)}</Pill></span>
-                  <span className="tabular text-end font-semibold">{formatMoney(o.total, o.currency, locale)}</span>
+                <li key={o.id}>
+                  <Link href={`/orders/${o.id}`} className="flex items-center justify-between gap-3 py-3 hover:text-primary">
+                    <span className="min-w-0"><span className="block truncate font-semibold">{o.buyers?.company_name}</span><span className="font-mono text-xs text-ink-soft" dir="ltr">{o.number}</span></span>
+                    <span className="flex shrink-0 flex-col items-end gap-1 sm:flex-row sm:items-center sm:gap-4">
+                      <Pill tone={statusTone[o.status]}>{t(`orderStatus.${o.status}`)}</Pill>
+                      <span className="tabular font-semibold">{formatMoney(o.total, o.currency, locale)}</span>
+                    </span>
+                  </Link>
                 </li>
               ))}</ul>
             ) : <EmptyState icon={ReceiptText} title={t("order.emptyTitle")} description={t("order.emptyBody")} action={can("orders.write") ? <LinkButton href="/orders/new"><Plus className="size-4" />{t("order.create")}</LinkButton> : undefined} />}

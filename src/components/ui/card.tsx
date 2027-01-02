@@ -5,9 +5,9 @@ export function Card({ className, ...props }: React.ComponentProps<"section">) {
 }
 export function CardHeader({ title, description, action }: { title: string; description?: string; action?: React.ReactNode }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 px-5 pt-5">
+    <div className="flex flex-wrap items-center justify-between gap-3 px-4 pt-4 sm:px-5 sm:pt-5">
       <div>
-        <h2 className="text-base font-semibold">{title}</h2>
+        <h2 className="font-display text-lg font-semibold">{title}</h2>
         {description && <p className="text-[13px] text-ink-soft">{description}</p>}
       </div>
       {action}
@@ -15,5 +15,5 @@ export function CardHeader({ title, description, action }: { title: string; desc
   );
 }
 export function CardBody({ className, ...props }: React.ComponentProps<"div">) {
-  return <div className={cn("p-5", className)} {...props} />;
+  return <div className={cn("p-4 sm:p-5", className)} {...props} />;
 }

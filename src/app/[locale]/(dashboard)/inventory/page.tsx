@@ -68,7 +68,7 @@ export default async function InventoryPage({ searchParams }: { searchParams: Pr
           <LinkButton href="/inventory/movements" variant="outline"><History className="size-4" />{t("inventory.movements")}</LinkButton>
           {writable && <MovementDialog key={record ?? "new"} product={options.some((p) => p.id === record) ? record : ""} label={t("inventory.record")} locations={locations.map((l) => ({ value: l.id, label: l.name }))} products={options.map((p) => ({ value: p.id, label: `${p.name} (${p.sku})` }))} />}
         </>} />
-      <div className="mb-6 grid gap-3 sm:grid-cols-3">
+      <div className="mb-6 grid grid-cols-3 gap-2 sm:gap-3">
         {tiles.map((tile) => (
           <Link key={tile.label} href={tile.key ? `/inventory?level=${tile.key}` : "/inventory"} aria-current={level === tile.key ? "page" : undefined}
             className="rounded-lg transition hover:-translate-y-0.5 hover:shadow-md aria-[current=page]:ring-2 aria-[current=page]:ring-primary">
