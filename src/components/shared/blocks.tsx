@@ -15,15 +15,16 @@ export function EmptyState({ title, description, icon: Icon = Inbox, action }: {
   );
 }
 
-export function StatCard({ label, value, hint, icon: Icon, accent }: { label: string; value: React.ReactNode; hint?: React.ReactNode; icon?: LucideIcon; accent?: boolean }) {
+/** `hero` is the one figure a page leads with: dark, and full width on phones. */
+export function StatCard({ label, value, hint, icon: Icon, accent, hero }: { label: string; value: React.ReactNode; hint?: React.ReactNode; icon?: LucideIcon; accent?: boolean; hero?: boolean }) {
   return (
-    <Card className="p-5">
-      <div className="flex items-center justify-between gap-2 text-xs font-medium text-ink-soft">
+    <Card className={cn("min-w-0 p-3.5 sm:p-5", hero && "zellige border-0 bg-[#10261e] text-white max-sm:col-span-full")}>
+      <div className={cn("flex items-start justify-between gap-2 text-xs font-medium", hero ? "text-white/70" : "text-ink-soft")}>
         <span>{label}</span>
-        {Icon && <Icon className={cn("size-4", accent ? "text-terracotta" : "text-primary")} />}
+        {Icon && <Icon className={cn("size-4 shrink-0", hero ? "text-[#f0a878]" : accent ? "text-terracotta" : "text-primary")} />}
       </div>
-      <div className={cn("tabular mt-3 text-2xl font-semibold", accent && "text-terracotta-ink")}>{value}</div>
-      {hint && <div className="mt-1 truncate text-[13px] text-ink-soft">{hint}</div>}
+      <div className={cn("tabular mt-2 break-words text-xl font-bold sm:mt-3 sm:text-2xl", hero && "text-3xl sm:text-2xl", accent && !hero && "text-terracotta-ink")}>{value}</div>
+      {hint && <div className={cn("mt-1 truncate text-[13px]", hero ? "text-white/60" : "text-ink-soft")}>{hint}</div>}
     </Card>
   );
 }

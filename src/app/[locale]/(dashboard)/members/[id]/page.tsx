@@ -48,7 +48,7 @@ export default async function MemberPage({ params }: { params: Promise<{ id: str
           </>
         )} />
       {money && (
-        <div className="mb-6 grid gap-4 sm:grid-cols-3">
+        <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 max-sm:*:last:col-span-2">
           <StatCard label={t("delivered")} value={show(total("delivery"))} />
           <StatCard label={t("paid")} value={show(total("payment"))} />
           <StatCard label={t("owed")} value={show(balance)} accent />

@@ -29,7 +29,7 @@ export default async function MembersPage() {
     <>
       <PageHeader title={t("title")} description={t("subtitle")} />
       {money && members.length > 0 && (
-        <div className="mb-6 grid gap-4 sm:grid-cols-2">
+        <div className="mb-6 grid grid-cols-2 gap-3 sm:gap-4">
           <StatCard label={t("owedTotal")} icon={HandCoins} accent value={totals.map((s) => formatMoney(s.total, s.currency, locale)).join(" · ") || formatMoney(0, org.currency, locale)} />
           <StatCard label={t("count")} value={members.length} />
         </div>

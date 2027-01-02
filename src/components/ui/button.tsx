@@ -11,7 +11,7 @@ export const buttonStyles = cva(
         ghost: "text-ink-soft hover:bg-muted hover:text-ink",
         danger: "border border-line bg-surface text-danger hover:bg-danger-soft",
       },
-      size: { md: "h-10 px-4", sm: "h-8 px-3 text-[13px]", icon: "size-9" },
+      size: { md: "h-10 px-4 max-md:h-11", sm: "h-8 px-3 text-[13px] max-md:h-10", icon: "size-9 max-md:size-11" },
     },
     defaultVariants: { variant: "primary", size: "md" },
   },

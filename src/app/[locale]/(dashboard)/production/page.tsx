@@ -30,7 +30,7 @@ export default async function ProductionPage() {
   return (
     <>
       <PageHeader title={t("batch.title")} description={t("batch.subtitle")} actions={<><LinkButton href="/production/plan" variant="outline"><ListChecks className="size-4" />{t("batch.plan")}</LinkButton><LinkButton href="/production/batches" variant="outline"><List className="size-4" />{t("batch.table")}</LinkButton>{create}</>} />
-      <div className="mb-6 grid gap-4 sm:grid-cols-3">
+      <div className="mb-6 grid grid-cols-3 gap-2 sm:gap-4">
         <StatCard label={t("dashboard.activeBatches")} value={active.data.length} icon={Factory} />
         <StatCard label={t("batch.yield")} value={produced + rejected > 0 ? `${formatNumber((produced / (produced + rejected)) * 100, locale, 1)}%` : "—"} hint={t("batch.recentBasis")} icon={BadgeCheck} />
         <StatCard label={t("batch.rejectedRecent")} value={formatNumber(rejected, locale)} hint={t("batch.recentBasis")} icon={ListX} accent />
