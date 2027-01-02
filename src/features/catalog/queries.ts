@@ -3,10 +3,12 @@ import { cache } from "react";
 import { createPublicClient } from "@/lib/supabase/server";
 import { isConfigured } from "@/lib/supabase/env";
 import type { Spec } from "@/features/products/schemas";
+import type { Translations } from "@/lib/utils/translate";
 
 export type PublicProduct = {
   id: string; name: string; short_description: string | null; description: string | null; category: string | null; unit: string; moq: number;
   lead_time_days: number; origin: string | null; specifications: Spec[]; price: number | null; currency: string | null; images: string[];
+  translations?: Translations | null;
 };
 export type PublicCatalog = {
   organization: {

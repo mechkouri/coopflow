@@ -7,6 +7,7 @@ import { buttonStyles } from "@/components/ui/button";
 import { countryName, formatMoney, formatNumber } from "@/lib/formatters";
 import { alternates } from "@/lib/utils/seo";
 import { mediaUrl } from "@/lib/utils/storage";
+import { localize } from "@/lib/utils/translate";
 import { whatsappLink } from "@/lib/utils/whatsapp";
 import { CatalogBrowser } from "@/features/catalog/browser";
 import { CatalogFooter, CatalogHeader } from "@/features/catalog/header";
@@ -34,7 +35,7 @@ export default async function CatalogPage({ params, searchParams }: Props) {
   const { organization } = catalog;
   const unit = (u: string) => (t.has(`units.${u}`) ? t(`units.${u}`) : u);
   const banner = mediaUrl(organization.banner_path);
-  const items = catalog.products.map((p) => ({
+  const items = catalog.products.map((raw) => localize(raw, locale)).map((p) => ({
     id: p.id, name: p.name, description: p.short_description, category: p.category, image: mediaUrl(p.images[0]), unit: p.unit, moq: p.moq,
     moqLabel: `${t("product.moqShort")} ${formatNumber(p.moq, locale)} ${unit(p.unit)}`,
     leadLabel: t("catalog.leadTime", { count: p.lead_time_days }),

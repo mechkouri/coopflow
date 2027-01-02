@@ -1,5 +1,5 @@
 "use client";
-import { useState, useTransition } from "react";
+import { Fragment, useState, useTransition } from "react";
 import { useForm, type FieldValues, type Resolver } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
@@ -15,6 +15,8 @@ export type FieldSpec = {
   name: string; label: string; hint?: string; wide?: boolean; placeholder?: string; disabled?: boolean;
   type?: "text" | "email" | "password" | "tel" | "url" | "date" | "decimal" | "integer" | "textarea" | "select" | "checkbox";
   options?: { value: string; label: string }[];
+  /** starts a new block of fields under this title */
+  heading?: string; dir?: "ltr" | "rtl";
 };
 
 export function EntityForm({ schema, fields, defaults, action, submitLabel, redirectTo, success, resetOnSuccess, onDone, columns = 2 }: {
@@ -55,27 +57,30 @@ export function EntityForm({ schema, fields, defaults, action, submitLabel, redi
             "aria-describedby": error ? `${field.name}-error` : undefined, ...form.register(field.name),
           };
           const span = (field.wide || field.type === "textarea") && columns === 2 ? "sm:col-span-2" : "";
-          if (field.type === "checkbox") {
-            return (
-              <label key={field.name} className={cn("flex items-start gap-3", span)}>
-                <Checkbox className="mt-0.5" {...props} />
-                <span><span className="block font-medium">{field.label}</span>{field.hint && <span className="text-xs text-ink-soft">{field.hint}</span>}</span>
-              </label>
-            );
-          }
-          return (
-            <Field key={field.name} label={field.label} htmlFor={field.name} error={message} hint={field.hint} className={span}>
-              {field.type === "textarea" ? <Textarea {...props} />
+          const control = field.type === "checkbox" ? (
+            <label className={cn("flex items-start gap-3", span)}>
+              <Checkbox className="mt-0.5" {...props} />
+              <span><span className="block font-medium">{field.label}</span>{field.hint && <span className="text-xs text-ink-soft">{field.hint}</span>}</span>
+            </label>
+          ) : (
+            <Field label={field.label} htmlFor={field.name} error={message} hint={field.hint} className={span}>
+              {field.type === "textarea" ? <Textarea dir={field.dir} {...props} />
                 : field.type === "select" ? (
                   <Select {...props}>{field.options?.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}</Select>
                 ) : (
                   <Input {...props}
                     type={field.type === "decimal" || field.type === "integer" ? "text" : field.type ?? "text"}
                     inputMode={field.type === "decimal" ? "decimal" : field.type === "integer" ? "numeric" : undefined}
-                    dir={["email", "url", "tel", "password", "decimal", "integer"].includes(field.type ?? "") ? "ltr" : undefined}
+                    dir={field.dir ?? (["email", "url", "tel", "password", "decimal", "integer"].includes(field.type ?? "") ? "ltr" : undefined)}
                     className="rtl:text-right" />
                 )}
             </Field>
+          );
+          return (
+            <Fragment key={field.name}>
+              {field.heading && <h2 className={cn("border-t border-line pt-4 text-base font-semibold", columns === 2 && "sm:col-span-2")}>{field.heading}</h2>}
+              {control}
+            </Fragment>
           );
         })}
       </div>

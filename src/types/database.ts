@@ -1120,6 +1120,7 @@ export type Database = {
           is_public: boolean;
           origin: string | null;
           specifications: Json;
+          translations: Json;
           created_by: string | null;
           created_at: string;
           updated_at: string;
@@ -1142,6 +1143,7 @@ export type Database = {
           is_public?: boolean;
           origin?: string | null;
           specifications?: Json;
+          translations?: Json;
           created_by?: string | null;
           created_at?: string;
           updated_at?: string;
@@ -1164,6 +1166,7 @@ export type Database = {
           is_public?: boolean;
           origin?: string | null;
           specifications?: Json;
+          translations?: Json;
           created_by?: string | null;
           created_at?: string;
           updated_at?: string;

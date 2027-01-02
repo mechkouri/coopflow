@@ -201,6 +201,8 @@
     "jars": "pots"
   },
   "product": {
+    "translation_fr": "En français (facultatif)",
+    "translation_ar": "En arabe (facultatif)",
     "title": "Produits",
     "subtitle": "Références de gros, quantités minimales, délais et visibilité au catalogue.",
     "create": "Créer un produit",

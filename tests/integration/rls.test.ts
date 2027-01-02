@@ -353,3 +353,16 @@ describe("best-before and stock health", () => {
     expect(await db.value(u.viewer, "select best_before::text from public.production_batches where id = $1", [batch])).toBe("2099-01-01");
   });
 });
+
+describe("product translations", () => {
+  it("lets the cooperative save them and shows them in its published catalogue only", async () => {
+    const texts = { ar: { name: "زيت أركان" } };
+    await db.as(u.owner, "update public.products set translations = $1, is_public = true, status = 'active' where id = $2", [texts, productA]);
+    await db.as(u.outsider, "update public.products set translations = '{}' where id = $1", [productA]);
+    expect(await db.value(u.viewer, "select translations from public.products where id = $1", [productA])).toEqual(texts);
+    await db.pg.query("insert into public.catalog_settings (organization_id, is_published) values ($1, true) on conflict (organization_id) do update set is_published = true", [orgA]);
+    const slug = await db.value(u.owner, "select slug from public.organizations where id = $1", [orgA]);
+    const catalog = await db.value<{ products: { id: string; translations: unknown }[] }>(null, "select public.get_public_catalog($1)", [slug]);
+    expect(catalog.products.find((p) => p.id === productA)?.translations).toEqual(texts);
+  });
+});

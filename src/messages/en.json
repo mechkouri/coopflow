@@ -201,6 +201,8 @@
     "jars": "jars"
   },
   "product": {
+    "translation_fr": "In French (optional)",
+    "translation_ar": "In Arabic (optional)",
     "title": "Products",
     "subtitle": "Wholesale references, minimum quantities, lead times and catalogue visibility.",
     "create": "Create product",

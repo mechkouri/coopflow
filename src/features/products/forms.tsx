@@ -2,6 +2,7 @@
 import { useTranslations } from "next-intl";
 import { EntityForm, type FieldSpec } from "@/components/shared/entity-form";
 import { currencies, productStatuses, units } from "@/lib/validations/options";
+import { translatedFields, translationLocales } from "@/lib/utils/translate";
 import { saveCategory, saveProduct } from "./actions";
 import { categorySchema, productSchema } from "./schemas";
 
@@ -28,6 +29,11 @@ export function ProductForm({ id, defaults, categories, redirectTo }: {
         field("origin", { wide: true }), field("short_description", { wide: true }), field("description", { type: "textarea" }),
         field("specifications", { type: "textarea", hint: t("specificationsHint") }),
         field("is_public", { type: "checkbox", hint: t("publicHint"), wide: true }),
+        ...translationLocales.flatMap((locale) => translatedFields.map((name, i): FieldSpec => ({
+          name: `${name}_${locale}`, label: t(name), dir: locale === "ar" ? "rtl" : "ltr", wide: true,
+          type: name === "description" ? "textarea" : "text",
+          heading: i === 0 ? t(`translation_${locale}`) : undefined,
+        }))),
       ]} />
   );
 }

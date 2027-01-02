@@ -2,6 +2,7 @@
 import { revalidatePath } from "next/cache";
 import { requireOrg } from "@/lib/auth/context";
 import { done, fail, failFrom, parse, type ActionResult } from "@/lib/utils/action";
+import { toTranslations } from "@/lib/utils/translate";
 import { uploadFile } from "@/lib/utils/upload";
 import { nullify, uuid } from "@/lib/validations/common";
 import { categorySchema, parseSpecs, productSchema } from "./schemas";
@@ -13,8 +14,10 @@ export async function saveProduct(id: string | null, input: unknown): Promise<Ac
   if (!can("products.write")) return fail("forbidden");
   const { data, error } = parse(productSchema, input);
   if (error) return error;
+  const { name_fr, short_description_fr, description_fr, name_ar, short_description_ar, description_ar, ...fields } = data;
   const row = {
-    ...nullify(data),
+    ...nullify(fields),
+    translations: toTranslations({ name_fr, short_description_fr, description_fr, name_ar, short_description_ar, description_ar }),
     name: data.name, sku: data.sku, unit: data.unit, currency: data.currency, status: data.status, is_public: data.is_public,
     wholesale_price: Number(data.wholesale_price), moq: Number(data.moq), lead_time_days: Number(data.lead_time_days),
     low_stock_threshold: Number(data.low_stock_threshold), category_id: data.category_id || null, specifications: parseSpecs(data.specifications),
