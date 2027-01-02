@@ -52,7 +52,6 @@ export default async function PublicProductPage({ params }: Props) {
     ? whatsappLink(`${t("catalog.whatsappHello")} ${p.name}: ${localizedUrl(locale, `/c/${slug}/p/${id}`)}`, organization.contact_phone, organization.country) : null;
   // same category first
   const more = catalog.products.filter((x) => x.id !== p.id).sort((a, b) => Number(b.category === p.category) - Number(a.category === p.category)).slice(0, 3).map((x) => localize(x, locale));
-  const [cover, ...others] = p.images;
   const details = [
     [t("product.category_id"), p.category], [t("product.origin"), p.origin],
     ...p.specifications.map((s) => [s.label, s.value] as [string, string]),
@@ -67,20 +66,19 @@ export default async function PublicProductPage({ params }: Props) {
           <Link href={`/c/${slug}`} className="text-primary">{organization.name}</Link><span aria-hidden="true">/</span><span>{p.name}</span>
         </nav>
         <div className="grid items-start gap-8 lg:grid-cols-[1.2fr_1fr]">
-          <div className="grid grid-cols-2 gap-3">
-            <div className="relative col-span-2 aspect-[4/3] overflow-hidden rounded-3xl bg-muted">
-              {cover ? <Image src={mediaUrl(cover)!} alt={p.name} fill priority sizes="(min-width: 1024px) 620px, 100vw" className="object-cover" /> : <Package className="absolute inset-0 m-auto size-10 text-sage" />}
-            </div>
-            {others.map((image, i) => (
-              <div key={image} className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
-                <Image src={mediaUrl(image)!} alt={`${p.name} ${i + 2}`} fill sizes="(min-width: 1024px) 305px, 50vw" className="object-cover" />
+          {/* phones swipe through the photos; wider screens see them as a grid */}
+          <div className="no-scrollbar flex min-w-0 snap-x snap-mandatory gap-3 overflow-x-auto lg:grid lg:grid-cols-2 lg:overflow-visible">
+            {p.images.length === 0 && <div className="relative aspect-square w-full shrink-0 rounded-3xl bg-muted lg:col-span-2"><Package className="absolute inset-0 m-auto size-10 text-sage" /></div>}
+            {p.images.map((image, i) => (
+              <div key={image} className={`relative aspect-square shrink-0 snap-center overflow-hidden rounded-3xl bg-muted lg:w-auto ${p.images.length > 1 ? "w-[86%]" : "w-full"} ${i === 0 ? "lg:col-span-2 lg:aspect-[4/3]" : "lg:aspect-[4/3]"}`}>
+                <Image src={mediaUrl(image)!} alt={i === 0 ? p.name : `${p.name} ${i + 1}`} fill priority={i === 0} sizes="(min-width: 1024px) 620px, 90vw" className="object-cover" />
               </div>
             ))}
           </div>
           <div className="space-y-6 rounded-3xl border border-line bg-surface p-6 lg:sticky lg:top-20">
             <div>
               {p.category && <p className="mb-2 text-xs font-semibold text-primary">{p.category}</p>}
-              <h1 className="text-3xl font-semibold tracking-tight">{p.name}</h1>
+              <h1 className="font-display text-4xl font-semibold leading-tight tracking-tight">{p.name}</h1>
               {p.short_description && <p className="mt-2 text-ink-soft"><bdi>{p.short_description}</bdi></p>}
             </div>
             <p className="tabular text-2xl font-semibold">{money(p.price, p.currency, p.unit)}</p>
@@ -102,10 +100,10 @@ export default async function PublicProductPage({ params }: Props) {
         </div>
         {more.length > 0 && (
           <section className="mt-14">
-            <h2 className="mb-4 text-xl font-semibold">{t("catalog.moreProducts")}</h2>
-            <ul className="grid gap-4 sm:grid-cols-3">
+            <h2 className="mb-4 font-display text-2xl font-semibold">{t("catalog.moreProducts")}</h2>
+            <ul className="no-scrollbar -mx-4 flex snap-x gap-3 overflow-x-auto px-4 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0">
               {more.map((x) => (
-                <li key={x.id}>
+                <li key={x.id} className="w-[62%] shrink-0 snap-start sm:w-auto">
                   <Link href={`/c/${slug}/p/${x.id}`} className="group block overflow-hidden rounded-2xl border border-line bg-surface hover:shadow-pop">
                     <span className="relative block aspect-[4/3] bg-muted">{x.images[0] && <Image src={mediaUrl(x.images[0])!} alt="" fill sizes="(min-width: 640px) 33vw, 100vw" className="object-cover" />}</span>
                     <span className="block p-4"><span className="block font-semibold group-hover:text-primary">{x.name}</span><span className="tabular block text-[13px] text-ink-soft">{money(x.price, x.currency, x.unit)}</span></span>
@@ -116,6 +114,12 @@ export default async function PublicProductPage({ params }: Props) {
           </section>
         )}
       </main>
+      {catalog.inquiries_enabled && (
+        <div className="fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-30 flex items-center gap-3 rounded-full border border-line bg-surface/95 py-2 pe-2 ps-5 shadow-pop backdrop-blur lg:hidden">
+          <span className="tabular me-auto min-w-0 truncate text-sm font-bold">{money(p.price, p.currency, p.unit)}</span>
+          <LinkButton href={`/c/${slug}?product=${p.id}#inquiry`}>{t("catalog.quote")}</LinkButton>
+        </div>
+      )}
       <CatalogFooter organization={organization} />
     </div>
   );

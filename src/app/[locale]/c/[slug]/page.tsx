@@ -54,11 +54,12 @@ export default async function CatalogPage({ params, searchParams }: Props) {
   return (
     <div className="min-h-screen">
       <CatalogHeader organization={organization} quote={catalog.inquiries_enabled && items.length > 0} />
-      <main className="mx-auto max-w-6xl px-4 py-5 sm:py-8">
-        <section className="relative isolate mb-10 flex min-h-[420px] flex-col justify-end overflow-hidden rounded-3xl bg-primary-strong p-6 text-white sm:p-10">
-          {banner && <Image src={banner} alt="" fill priority sizes="(min-width: 1152px) 1120px, 100vw" className="-z-10 object-cover" />}
-          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/90 via-ink/55 to-ink/10" />
-          <h1 className="max-w-2xl text-3xl font-semibold leading-tight tracking-tight sm:text-5xl"><bdi>{catalog.headline || t("catalog.defaultHeadline", { name: organization.name })}</bdi></h1>
+      <main>
+        <section className="zellige relative isolate flex min-h-[78svh] flex-col justify-end overflow-hidden rounded-b-[2rem] bg-[#10261e] text-white sm:min-h-[560px]">
+          {banner && <Image src={banner} alt="" fill priority sizes="100vw" className="-z-10 object-cover" />}
+          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#10261e] via-[#10261e]/60 to-transparent" />
+          <div className="page-enter mx-auto w-full max-w-6xl px-5 pb-10 pt-24">
+          <h1 className="max-w-3xl font-display text-[2.75rem] font-semibold leading-[1.05] tracking-tight sm:text-7xl"><bdi>{catalog.headline || t("catalog.defaultHeadline", { name: organization.name })}</bdi></h1>
           <p className="mt-4 max-w-xl whitespace-pre-line text-white/85 sm:text-base"><bdi>{catalog.intro || organization.description}</bdi></p>
           <ul className="mt-5 flex flex-wrap gap-2">
             {facts.map(({ icon: Icon, label }) => (
@@ -69,8 +70,11 @@ export default async function CatalogPage({ params, searchParams }: Props) {
             <a href="#products" className={buttonStyles({ className: "rounded-full bg-white !text-ink hover:bg-muted" })}>{t("catalog.browse")}<ArrowDown className="size-4" /></a>
             {whatsapp && <a href={whatsapp} target="_blank" rel="noreferrer" className={buttonStyles({ variant: "ghost", className: "rounded-full border border-white/50 !text-white hover:bg-white/10" })}><MessageCircle className="size-4" />{t("share.whatsapp")}</a>}
           </div>
+          </div>
         </section>
-        <CatalogBrowser slug={slug} items={items} inquiries={catalog.inquiries_enabled} initialCategory={category} initialProduct={product} />
+        <div className="mx-auto max-w-6xl px-4 pt-10">
+          <CatalogBrowser slug={slug} items={items} inquiries={catalog.inquiries_enabled} initialCategory={category} initialProduct={product} />
+        </div>
       </main>
       <CatalogFooter organization={organization} />
     </div>
