@@ -10,6 +10,7 @@ import { Link } from "@/lib/i18n/routing";
 import { alternates, localizedUrl } from "@/lib/utils/seo";
 import { whatsappLink } from "@/lib/utils/whatsapp";
 import { mediaUrl } from "@/lib/utils/storage";
+import { localize } from "@/lib/utils/translate";
 import { appUrl } from "@/lib/supabase/env";
 import { CatalogFooter, CatalogHeader } from "@/features/catalog/header";
 import { getCatalog } from "@/features/catalog/queries";
@@ -20,7 +21,8 @@ const absolute = (url: string) => (url.startsWith("/") ? `${appUrl}${url}` : url
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug, id } = await params;
   const catalog = await getCatalog(slug);
-  const product = catalog?.products.find((p) => p.id === id);
+  const found = catalog?.products.find((p) => p.id === id);
+  const product = found && localize(found, locale);
   if (!catalog || !product) return { robots: { index: false } };
   const title = `${product.name} · ${catalog.organization.name}`;
   const description = (product.short_description ?? product.description ?? product.name).slice(0, 160);
@@ -31,10 +33,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PublicProductPage({ params }: Props) {
   const { slug, id } = await params;
   const catalog = await getCatalog(slug);
-  const p = catalog?.products.find((x) => x.id === id);
-  if (!catalog || !p) notFound();
+  const found = catalog?.products.find((x) => x.id === id);
+  if (!catalog || !found) notFound();
   const t = await getTranslations();
   const locale = await getLocale();
+  const p = localize(found, locale);
   const unit = t.has(`units.${p.unit}`) ? t(`units.${p.unit}`) : p.unit;
   // Product structured data requires an offer, so it is emitted only when prices are public.
   const jsonLd = p.price !== null && p.currency ? {
@@ -48,7 +51,7 @@ export default async function PublicProductPage({ params }: Props) {
   const whatsapp = organization.contact_phone
     ? whatsappLink(`${t("catalog.whatsappHello")} ${p.name}: ${localizedUrl(locale, `/c/${slug}/p/${id}`)}`, organization.contact_phone, organization.country) : null;
   // same category first
-  const more = catalog.products.filter((x) => x.id !== p.id).sort((a, b) => Number(b.category === p.category) - Number(a.category === p.category)).slice(0, 3);
+  const more = catalog.products.filter((x) => x.id !== p.id).sort((a, b) => Number(b.category === p.category) - Number(a.category === p.category)).slice(0, 3).map((x) => localize(x, locale));
   const [cover, ...others] = p.images;
   const details = [
     [t("product.category_id"), p.category], [t("product.origin"), p.origin],

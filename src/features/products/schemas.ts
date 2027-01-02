@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { currency, decimal, optionalText, optionalUuid, requiredText } from "@/lib/validations/common";
 import { productStatuses } from "@/lib/validations/options";
+import { fromTranslations } from "@/lib/utils/translate";
 
 export const productSchema = z.object({
   name: requiredText(160, 2), sku: requiredText(60), category_id: optionalUuid, unit: requiredText(24),
@@ -9,13 +10,15 @@ export const productSchema = z.object({
   low_stock_threshold: decimal(3), status: z.enum(productStatuses), is_public: z.boolean(), origin: optionalText(200),
   // one "Label: value" pair per line
   specifications: optionalText(4000),
+  name_fr: optionalText(160), short_description_fr: optionalText(300), description_fr: optionalText(5000),
+  name_ar: optionalText(160), short_description_ar: optionalText(300), description_ar: optionalText(5000),
 });
 
 export const categorySchema = z.object({ name: requiredText(80), description: optionalText(500) });
 
 export const emptyProduct = (orgCurrency: string) => ({
   name: "", sku: "", category_id: "", unit: "pieces", short_description: "", description: "", wholesale_price: "", currency: orgCurrency,
-  moq: "1", lead_time_days: "7", low_stock_threshold: "0", status: "active", is_public: false, origin: "", specifications: "",
+  moq: "1", lead_time_days: "7", low_stock_threshold: "0", status: "active", is_public: false, origin: "", specifications: "", ...fromTranslations({}),
 });
 
 export type Spec = { label: string; value: string };
