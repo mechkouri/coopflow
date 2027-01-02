@@ -1,5 +1,5 @@
 "use client";
-import { useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { useFieldArray, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useLocale, useTranslations } from "next-intl";
@@ -11,18 +11,44 @@ import { countries } from "@/lib/validations/options";
 import { submitInquiry } from "./actions";
 import { inquirySchema, type InquiryValues } from "./schemas";
 
-export function InquiryForm({ slug, products, selected }: { slug: string; products: { id: string; name: string; unit: string; moq: number }[]; selected?: string }) {
+type Product = { id: string; name: string; unit: string; moq: number };
+const blank = { product_id: "", quantity: "" };
+
+/** `picked` mirrors the basket: adding or removing there adds or removes a line here, keeping what was typed. */
+export function InquiryForm({ slug, products, picked, onUnpick }: { slug: string; products: Product[]; picked: string[]; onUnpick: (id: string) => void }) {
   const t = useTranslations();
   const locale = useLocale();
   const [pending, start] = useTransition();
   const [failure, setFailure] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
-  const initial = products.find((p) => p.id === selected);
+  const line = (id: string) => ({ product_id: id, quantity: String(products.find((p) => p.id === id)?.moq ?? "") });
   const form = useForm<InquiryValues>({
     resolver: zodResolver(inquirySchema, undefined, { raw: true }),
-    defaultValues: { company_name: "", contact_name: "", email: "", phone: "", country: "", message: "", website_url: "", items: [{ product_id: initial?.id ?? "", quantity: initial ? String(initial.moq) : "" }] },
+    defaultValues: { company_name: "", contact_name: "", email: "", phone: "", country: "", message: "", website_url: "", items: picked.length ? picked.map(line) : [blank] },
   });
   const { fields, append, remove } = useFieldArray({ control: form.control, name: "items" });
+  const previous = useRef(picked);
+  useEffect(() => {
+    const added = picked.filter((id) => !previous.current.includes(id));
+    const removed = previous.current.filter((id) => !picked.includes(id));
+    previous.current = picked;
+    if (!added.length && !removed.length) return;
+    const items = form.getValues("items").filter((i) => !removed.includes(i.product_id));
+    for (const id of added) {
+      if (items.some((i) => i.product_id === id)) continue;
+      const empty = items.findIndex((i) => !i.product_id && !i.quantity);
+      const moq = products.find((p) => p.id === id)?.moq ?? "";
+      if (empty >= 0) items[empty] = { product_id: id, quantity: String(moq) };
+      else items.push({ product_id: id, quantity: String(moq) });
+    }
+    form.setValue("items", items.length ? items : [blank]); // unlike replace(), this does not move focus
+  }, [picked, products, form]);
+  const drop = (index: number) => {
+    const id = form.getValues(`items.${index}.product_id`);
+    const stillListed = form.getValues("items").some((item, i) => i !== index && item.product_id === id);
+    remove(index);
+    if (id && !stillListed) onUnpick(id);
+  };
   const err = (message?: string) => (message ? t(`validation.${message}`) : undefined);
   const errors = form.formState.errors;
   const unit = (u: string) => (t.has(`units.${u}`) ? t(`units.${u}`) : u);
@@ -59,7 +85,7 @@ export function InquiryForm({ slug, products, selected }: { slug: string; produc
           <Field label={t("order.quantity")} htmlFor={`items.${i}.quantity`} error={err(errors.items?.[i]?.quantity?.message)}>
             <Input id={`items.${i}.quantity`} inputMode="decimal" {...form.register(`items.${i}.quantity`)} />
           </Field>
-          <Button variant="ghost" size="icon" className="mt-6" disabled={fields.length === 1} onClick={() => remove(i)} aria-label={t("order.removeItem")}><Trash2 className="size-4" /></Button>
+          <Button variant="ghost" size="icon" className="mt-6" disabled={fields.length === 1} onClick={() => drop(i)} aria-label={t("order.removeItem")}><Trash2 className="size-4" /></Button>
         </div>
       ))}
       <Button variant="outline" size="sm" onClick={() => append({ product_id: "", quantity: "" })}><Plus className="size-4" />{t("order.addItem")}</Button>
